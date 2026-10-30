@@ -29,7 +29,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-app);
-            color: var(--text-main); /* Recupera el color de todos los textos */
+            color: var(--text-main);
             margin: 0;
             display: flex;
             flex-direction: column;
@@ -67,11 +67,13 @@
             text-align: center;
             flex-grow: 1;
         }
+
         .header-actions {
             display: flex;
             align-items: center;
             gap: 10px;
         }
+
         .btn-profile {
             text-decoration: none;
             background-color: #F1F5F9;
@@ -154,6 +156,10 @@
             border-left: 3px solid var(--rbuu-yellow);
         }
 
+            .ref-item.multimedia {
+                border-left: 3px solid var(--rbuu-blue);
+            }
+
         /* ================= NAVEGACIÓN INFERIOR ================= */
         .bottom-nav {
             background-color: var(--bg-card);
@@ -174,7 +180,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 33%; /* Ajuste base para celular */
+            width: 33%;
             font-size: 10px;
             font-weight: 600;
         }
@@ -194,29 +200,35 @@
             filter: grayscale(0%);
             opacity: 1;
         }
-        @media (min-width: 768px) {
-            .top-header {
-                padding: 0 10%;
+
+        @media (min-width: 992px) {
+            body {
+                background-color: #F1F5F9;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
+                background-position: center;
+            }
+
+            .app-content {
+                max-width: 1050px;
+                background-color: #FFFFFF;
+                box-shadow: 0 0 40px rgba(0,0,0,0.06);
+                border-left: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
             }
 
             .bottom-nav {
-                justify-content: center;
-                gap: 80px;
+                justify-content: center !important;
+                gap: 120px !important;
             }
 
             .nav-item {
-                font-size: 14px;
-                width: auto;
-                min-width: 100px;
+                width: auto !important;
+                font-size: 14px !important;
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 26px;
+                    font-size: 24px !important;
                 }
-
-            .app-content {
-                padding: 100px 40px 100px 40px;
-            }
         }
     </style>
 </head>
@@ -278,6 +290,24 @@
                 <li class="ref-item" data-i18n="c_c3_ref3">
                     <strong>Procrastinación:</strong><br>
                     Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. <em>Psychological Bulletin</em>, 133(1), 65-94.
+                </li>
+            </ul>
+        </div>
+
+        <!-- Novedad: Recursos Multimedia -->
+        <div class="info-card" style="border-top: 4px solid var(--text-main);">
+            <h3 data-i18n="c_c4_title">Recursos Multimedia</h3>
+            <ul class="ref-list">
+                <li class="ref-item multimedia" data-i18n="c_c4_audio">
+                    <strong>Audio de Relajación (Módulo 5):</strong><br>
+                    Pista instrumental integrada a través del reproductor web de la plataforma SoundCloud.
+                </li>
+                <li class="ref-item multimedia" data-i18n="c_c4_images">
+                    <strong>Diseño Gráfico e Ilustraciones:</strong><br>
+                    Los recursos visuales, logotipos, avatares y secuencias gráficas fueron diseñados, generados o adaptados específicamente para el entorno de Net-U App.
+                </li>
+                <li class="ref-item multimedia" data-i18n="c_c4_banner">
+                    <!-- Se inyecta dinámicamente -->
                 </li>
             </ul>
         </div>

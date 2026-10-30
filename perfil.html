@@ -25,13 +25,14 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-app);
-            color: var(--text-main); /* Recupera el color de todos los textos */
+            color: var(--text-main);
             margin: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
+        /* ================= HEADER ================= */
         .top-header {
             background-color: var(--bg-card);
             width: 100%;
@@ -62,22 +63,11 @@
             text-align: center;
             flex-grow: 1;
         }
+
         .header-actions {
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-        .btn-profile {
-            text-decoration: none;
-            background-color: #F1F5F9;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         .btn-lang {
@@ -88,8 +78,10 @@
             font-size: 12px;
             font-weight: 700;
             border-radius: 20px;
+            cursor: pointer;
         }
 
+        /* ================= CUERPO PRINCIPAL ================= */
         .app-content {
             width: 100%;
             max-width: 900px;
@@ -109,9 +101,26 @@
             text-align: center;
         }
 
-        .avatar-display {
-            font-size: 60px;
+        .avatar-display-main {
+            font-size: 65px;
             margin-bottom: 12px;
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         .input-name {
@@ -121,36 +130,50 @@
             border-radius: 12px;
             font-size: 16px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             font-weight: 600;
             color: var(--text-main);
             outline: none;
+            transition: border-color 0.2s;
         }
 
             .input-name:focus {
                 border-color: var(--rbuu-blue);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
             }
 
+        /* === NUEVA CUADRÍCULA DE AVATARES === */
         .avatar-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .avatar-option {
             font-size: 28px;
-            background-color: #F1F5F9;
-            border: 2px solid transparent;
-            border-radius: 12px;
-            padding: 10px;
+            background-color: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 12px 0;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
+
+            .avatar-option:hover {
+                transform: translateY(-3px);
+                border-color: #BFDBFE;
+                box-shadow: 0 4px 8px rgba(37, 99, 235, 0.1);
+            }
 
             .avatar-option.selected {
                 border-color: var(--rbuu-blue);
                 background-color: #EFF6FF;
+                transform: scale(1.05);
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
             }
 
         .btn-save {
@@ -161,22 +184,28 @@
             padding: 14px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 15px;
             cursor: pointer;
+            transition: transform 0.1s;
         }
+
+            .btn-save:active {
+                transform: scale(0.98);
+            }
 
         .save-msg {
             display: none;
             background-color: #DCFCE7;
-            color: var(--rbuu-green);
-            padding: 10px;
+            color: #14532D;
+            padding: 12px;
             border-radius: 8px;
             font-size: 13px;
-            font-weight: 600;
-            margin-top: 12px;
+            font-weight: 700;
+            margin-top: 16px;
+            border-left: 4px solid var(--rbuu-green);
         }
 
-        /* Navegación Inferior (Ajustada a 4 íconos) */
+        /* ================= NAVEGACIÓN INFERIOR ================= */
         .bottom-nav {
             background-color: var(--bg-card);
             width: 100%;
@@ -196,7 +225,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 33%; /* Ajuste base para celular */
+            width: 33%;
             font-size: 10px;
             font-weight: 600;
         }
@@ -216,53 +245,76 @@
             filter: grayscale(0%);
             opacity: 1;
         }
-        @media (min-width: 768px) {
-            .top-header {
-                padding: 0 10%;
+
+        @media (min-width: 992px) {
+            body {
+                background-color: #F1F5F9;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
+                background-position: center;
+            }
+
+            .app-content {
+                max-width: 1050px;
+                background-color: #FFFFFF;
+                box-shadow: 0 0 40px rgba(0,0,0,0.06);
+                border-left: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
             }
 
             .bottom-nav {
-                justify-content: center;
-                gap: 80px;
+                justify-content: center !important;
+                gap: 120px !important;
             }
 
             .nav-item {
-                font-size: 14px;
-                width: auto;
-                min-width: 100px;
+                width: auto !important;
+                font-size: 14px !important;
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 26px;
+                    font-size: 24px !important;
                 }
-
-            .app-content {
-                padding: 100px 40px 100px 40px;
-            }
         }
     </style>
 </head>
 <body>
     <header class="top-header">
-        <a href="index.html" class="btn-back" data-i18n="nav_volver">← Volver</a>
+        <a href="inicio.html" class="btn-back" data-i18n="nav_volver">← Volver</a>
         <h1 class="header-title" data-i18n="p_header">MI PERFIL</h1>
-        <button id="btn-traduccion" class="btn-lang" data-i18n="btn_lang">ES / EN</button>
+
+        <div class="header-actions">
+            <!-- Botón de perfil en el header -->
+            <a href="perfil.html" style="text-decoration: none; display: flex; align-items: center; gap: 6px; background-color: #F1F5F9; padding: 4px 10px 4px 4px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                <span class="avatar-display" style="background-color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px;">👤</span>
+                <span style="font-size: 11px; font-weight: 700; color: #2563EB;" data-i18n="nav_perfil">Perfil</span>
+            </a>
+            <button id="btn-traduccion" class="btn-lang" data-i18n="btn_lang">ES / EN</button>
+        </div>
     </header>
 
     <main class="app-content">
         <div class="profile-card">
             <h3 style="margin-bottom: 16px; color: var(--text-muted);" data-i18n="p_title">Personaliza tu experiencia</h3>
 
-            <div class="avatar-display" id="current-avatar">👤</div>
+            <div class="avatar-display-main" id="current-avatar">👤</div>
 
             <input type="text" id="user-name" class="input-name" placeholder="Tu nombre / Your name">
 
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; text-align: left;" data-i18n="p_avatar_lbl">Selecciona tu avatar:</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; text-align: left; font-weight: 600;" data-i18n="p_avatar_lbl">Selecciona tu avatar:</p>
+
+            <!-- Nuevos 10 Avatares temáticos -->
             <div class="avatar-grid">
                 <div class="avatar-option" onclick="selectAvatar(this, '👩‍💻')">👩‍💻</div>
                 <div class="avatar-option" onclick="selectAvatar(this, '🧑‍💻')">🧑‍💻</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🐺')" title="Lobo Solitario (Mod. 5)">🐺</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🐼')" title="Zona de Calma (Mod. 5)">🐼</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🐶')" title="Conectado (Mod. 5)">🐶</div>
+
                 <div class="avatar-option" onclick="selectAvatar(this, '🦊')">🦊</div>
                 <div class="avatar-option" onclick="selectAvatar(this, '🐱')">🐱</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🦉')" title="Sabiduría y Enfoque">🦉</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🤖')" title="Seguridad Digital (Mod. 4)">🤖</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🚀')" title="Impulso Universitario">🚀</div>
             </div>
 
             <button class="btn-save" onclick="saveProfile()" data-i18n="p_btn_save">Guardar Cambios</button>
@@ -270,7 +322,6 @@
         </div>
     </main>
 
-    <!-- Barra de Navegación de 4 Íconos -->
     <nav class="bottom-nav">
         <a href="inicio.html" class="nav-item">
             <span class="icon-placeholder">🏠</span><span data-i18n="nav_inicio">Inicio</span>
@@ -291,7 +342,13 @@
             document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('selected'));
             element.classList.add('selected');
             selectedAvatar = emoji;
-            document.getElementById('current-avatar').textContent = emoji;
+
+            // Actualiza la previsualización central animada
+            const mainAvatar = document.getElementById('current-avatar');
+            mainAvatar.classList.remove('avatar-display-main');
+            void mainAvatar.offsetWidth; // Reinicia la animación
+            mainAvatar.classList.add('avatar-display-main');
+            mainAvatar.textContent = emoji;
         }
 
         function saveProfile() {
@@ -299,20 +356,30 @@
             localStorage.setItem('netu_nombre', name);
             localStorage.setItem('netu_avatar', selectedAvatar);
 
+            // Sincroniza de inmediato los avatares en el header sin recargar
+            if (typeof cargarAvatar === "function") cargarAvatar();
+
             const msg = document.getElementById('save-msg');
             msg.style.display = 'block';
             setTimeout(() => msg.style.display = 'none', 3000);
         }
 
-        // Cargar datos al iniciar
+        // Cargar datos al iniciar la pantalla
         document.addEventListener('DOMContentLoaded', () => {
             const savedName = localStorage.getItem('netu_nombre');
             const savedAvatar = localStorage.getItem('netu_avatar');
 
-            if(savedName) document.getElementById('user-name').value = savedName;
-            if(savedAvatar) {
+            if (savedName) document.getElementById('user-name').value = savedName;
+            if (savedAvatar) {
                 selectedAvatar = savedAvatar;
                 document.getElementById('current-avatar').textContent = savedAvatar;
+
+                // Marca visualmente el avatar guardado en la cuadrícula
+                document.querySelectorAll('.avatar-option').forEach(el => {
+                    if (el.textContent === savedAvatar) {
+                        el.classList.add('selected');
+                    }
+                });
             }
         });
     </script>

@@ -30,7 +30,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-app);
-            color: var(--text-main); /* Recupera el color de todos los textos */
+            color: var(--text-main);
             margin: 0;
             display: flex;
             flex-direction: column;
@@ -53,8 +53,6 @@
             box-sizing: border-box;
         }
 
-
-
         .btn-back {
             text-decoration: none;
             color: #FFFFFF;
@@ -69,23 +67,6 @@
             color: #FFFFFF;
             text-align: center;
             flex-grow: 1;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .btn-profile {
-            text-decoration: none;
-            background-color: #F1F5F9;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         .btn-lang {
@@ -139,6 +120,13 @@
             }
 
         /* --- INTERACCIÓN 1: SIMULADOR PHISHING --- */
+        .phishing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
         .email-mockup {
             background-color: #F1F5F9;
             border: 1px solid #CBD5E1;
@@ -204,23 +192,51 @@
 
         .phishing-feedback {
             display: none;
-            background-color: #FEF2F2;
-            border-left: 4px solid #EF4444;
-            padding: 12px;
+            padding: 16px;
             border-radius: 8px;
             font-size: 13px;
-            color: #991B1B;
             animation: popIn 0.3s ease;
         }
 
-            .phishing-feedback ul {
-                margin-top: 8px;
-                padding-left: 20px;
+        .btn-action-next {
+            background-color: var(--text-main);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 16px;
+            transition: transform 0.1s;
+        }
+
+            .btn-action-next:active {
+                transform: scale(0.97);
             }
 
-            .phishing-feedback li {
-                margin-bottom: 4px;
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
             }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+        }
+
+        .shake-anim {
+            animation: shake 0.4s ease;
+        }
 
         /* --- INTERACCIÓN 2: CREADOR DE CONTRASEÑAS & 2FA --- */
         .pwd-display {
@@ -305,7 +321,6 @@
             padding: 16px;
             margin-top: 16px;
             animation: popIn 0.4s ease;
-            position: relative;
         }
 
         @keyframes popIn {
@@ -340,14 +355,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 33%; /* Ajuste base para celular */
+            width: 33%;
             font-size: 10px;
             font-weight: 600;
         }
-
-            .nav-item.active {
-                color: var(--rbuu-blue);
-            }
 
         .icon-placeholder {
             font-size: 22px;
@@ -356,48 +367,43 @@
             margin-bottom: 4px;
         }
 
-        .nav-item.active .icon-placeholder {
-            filter: grayscale(0%);
-            opacity: 1;
+        .nav-item.active {
+            color: var(--rbuu-blue);
         }
 
-            .nav-item.active {
-                color: var(--rbuu-blue);
+            .nav-item.active .icon-placeholder {
+                filter: grayscale(0%);
+                opacity: 1;
             }
 
-        .icon-placeholder {
-            font-size: 22px;
-            filter: grayscale(100%);
-            opacity: 0.6;
-        }
+        @media (min-width: 992px) {
+            body {
+                background-color: #F1F5F9;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
+                background-position: center;
+            }
 
-        .nav-item.active .icon-placeholder {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-        @media (min-width: 768px) {
-            .top-header {
-                padding: 0 10%;
+            .app-content {
+                max-width: 1050px;
+                background-color: #FFFFFF;
+                box-shadow: 0 0 40px rgba(0,0,0,0.06);
+                border-left: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
             }
 
             .bottom-nav {
-                justify-content: center;
-                gap: 80px;
+                justify-content: center !important;
+                gap: 120px !important;
             }
 
             .nav-item {
-                font-size: 14px;
-                width: auto;
-                min-width: 100px;
+                width: auto !important;
+                font-size: 14px !important;
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 26px;
+                    font-size: 24px !important;
                 }
-
-            .app-content {
-                padding: 100px 40px 100px 40px;
-            }
         }
     </style>
 </head>
@@ -418,33 +424,35 @@
             <p data-i18n="m4_intro_desc">Protege tus datos académicos y personales reconociendo amenazas digitales y creando barreras de seguridad sólidas.</p>
         </section>
 
-        <!-- INTERACCIÓN 1: SIMULADOR PHISHING -->
+        <!-- INTERACCIÓN 1: SIMULADOR PHISHING MÚLTIPLE -->
         <section class="interactive-card">
             <h3 data-i18n="m4_i1_title">1. Simulador de Phishing</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;" data-i18n="m4_phishing_desc">Lee el siguiente correo y decide si es real o una estafa:</p>
+
+            <div class="phishing-header">
+                <p style="font-size: 13px; color: var(--text-muted); margin:0;" data-i18n="m4_phishing_desc">Lee el correo y decide si es real o estafa:</p>
+                <span id="email-counter" style="font-size: 12px; font-weight: bold; color: var(--rbuu-blue); background: #EFF6FF; padding: 4px 8px; border-radius: 12px;">1/5</span>
+            </div>
 
             <div class="email-mockup" id="email-mockup">
-                <p><strong data-i18n="m4_mail_from">De:</strong> <span class="flag-text" id="f-domain">soporte-urgente@unad-verificacion.xyz</span></p>
-                <p><strong data-i18n="m4_mail_subject">Asunto:</strong> <span data-i18n="m4_mail_subj_txt">⚠️ AVISO: Bloqueo de cuenta institucional</span></p>
+                <p><strong data-i18n="m4_mail_from">De:</strong> <span id="dyn-from" data-i18n=""></span></p>
+                <p><strong data-i18n="m4_mail_subject">Asunto:</strong> <span id="dyn-subject" data-i18n=""></span></p>
                 <hr style="margin: 8px 0; border: 0; border-top: 1px solid #CBD5E1;">
-                <p data-i18n="m4_mail_greet">Estimado estudiante,</p>
-                <p><span data-i18n="m4_mail_body_1">Hemos detectado actividad inusual. Tu cuenta será eliminada en</span> <span class="flag-text" id="f-urgency" data-i18n="m4_mail_body_2">12 horas</span>.</p>
-                <p data-i18n="m4_mail_body_3">Ingresa tus datos inmediatamente aquí:</p>
-                <p><span class="flag-text" id="f-link" style="color: #2563EB;">http://login-seguro-estudiantes-update.com</span></p>
+                <div id="dyn-body" data-i18n=""></div>
             </div>
 
             <div class="action-row" id="phishing-actions">
-                <button class="btn-safe" onclick="checkPhishing(false)" data-i18n="m4_btn_safe">✅ Es Seguro</button>
-                <button class="btn-phishing" onclick="checkPhishing(true)" data-i18n="m4_btn_phish">🚨 Es Phishing</button>
+                <button class="btn-safe" onclick="checkPhishing(false)" data-i18n="m4_btn_safe">✅ Seguro</button>
+                <button class="btn-phishing" onclick="checkPhishing(true)" data-i18n="m4_btn_phish">🚨 Phishing</button>
             </div>
 
             <div class="phishing-feedback" id="phishing-feedback">
-                <strong data-i18n="m4_fb_title">¡Correcto! Evitaste el ataque.</strong>
-                <ul>
-                    <li><strong data-i18n="m4_fb_b1_t">Dominio falso:</strong> <span data-i18n="m4_fb_b1_d">La universidad usa .edu.co, no .xyz.</span></li>
-                    <li><strong data-i18n="m4_fb_b2_t">Tono de urgencia:</strong> <span data-i18n="m4_fb_b2_d">Te presionan con "12 horas" para asustarte.</span></li>
-                    <li><strong data-i18n="m4_fb_b3_t">Enlace dudoso:</strong> <span data-i18n="m4_fb_b3_d">No lleva al sitio oficial de la universidad.</span></li>
-                </ul>
+                <strong id="dyn-feedback-title" style="font-size: 14px;" data-i18n=""></strong>
+                <p id="dyn-feedback-desc" style="margin-top: 8px; font-size: 13px; line-height: 1.5;" data-i18n=""></p>
+
+                <!-- Mensaje final de victoria -->
+                <div id="dyn-feedback-finish" style="display: none;" data-i18n="m4_fb_finish"></div>
+
+                <button class="btn-action-next" id="btn-next-email" onclick="nextEmail()" data-i18n="m4_btn_next">Siguiente Correo ➡️</button>
             </div>
         </section>
 
@@ -499,15 +507,6 @@
     <!-- SCRIPTS -->
     <script src="traduccion.js"></script>
     <script>
-        // Función auxiliar para leer del diccionario en las alertas
-        function getTranslation(key) {
-            const lang = localStorage.getItem('NetU_Idioma') || 'es';
-            if (typeof diccionario !== 'undefined' && diccionario[lang] && diccionario[lang][key]) {
-                return diccionario[lang][key];
-            }
-            return key;
-        }
-
         function playDing() {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const oscillator = audioCtx.createOscillator();
@@ -523,19 +522,92 @@
         }
 
         // ================= LÓGICA PHISHING =================
-        function checkPhishing(isPhishing) {
-            if (!isPhishing) {
-                alert(getTranslation('m4_alert_wrong'));
-                return;
+        const emails = [
+            { isPhishing: true, fromKey: "m4_em1_from", subjectKey: "m4_em1_subj", bodyKey: "m4_em1_body", feedbackKey: "m4_em1_fb" },
+            { isPhishing: false, fromKey: "m4_em2_from", subjectKey: "m4_em2_subj", bodyKey: "m4_em2_body", feedbackKey: "m4_em2_fb" },
+            { isPhishing: true, fromKey: "m4_em3_from", subjectKey: "m4_em3_subj", bodyKey: "m4_em3_body", feedbackKey: "m4_em3_fb" },
+            { isPhishing: false, fromKey: "m4_em4_from", subjectKey: "m4_em4_subj", bodyKey: "m4_em4_body", feedbackKey: "m4_em4_fb" },
+            { isPhishing: true, fromKey: "m4_em5_from", subjectKey: "m4_em5_subj", bodyKey: "m4_em5_body", feedbackKey: "m4_em5_fb" }
+        ];
+
+        let currentEmailIndex = 0;
+
+        function loadEmail() {
+            const email = emails[currentEmailIndex];
+            document.getElementById('email-counter').innerText = `${currentEmailIndex + 1}/5`;
+
+            // Asigna los atributos data-i18n para que traduccion.js los renderice
+            document.getElementById('dyn-from').setAttribute('data-i18n', email.fromKey);
+            document.getElementById('dyn-subject').setAttribute('data-i18n', email.subjectKey);
+            document.getElementById('dyn-body').setAttribute('data-i18n', email.bodyKey);
+
+            document.getElementById('phishing-actions').style.display = 'flex';
+            document.getElementById('phishing-feedback').style.display = 'none';
+            document.getElementById('dyn-feedback-title').removeAttribute('data-i18n');
+            document.getElementById('dyn-feedback-desc').removeAttribute('data-i18n');
+            document.getElementById('dyn-feedback-finish').style.display = 'none';
+
+            const flags = document.querySelectorAll('.flag-text');
+            flags.forEach(f => f.classList.remove('flag-active'));
+
+            if (typeof aplicarIdioma === "function") aplicarIdioma();
+        }
+
+        function checkPhishing(userGuessedPhishing) {
+            const email = emails[currentEmailIndex];
+            const isCorrect = (userGuessedPhishing === email.isPhishing);
+
+            document.getElementById('phishing-actions').style.display = 'none';
+
+            const feedbackBox = document.getElementById('phishing-feedback');
+            const title = document.getElementById('dyn-feedback-title');
+            const desc = document.getElementById('dyn-feedback-desc');
+            const btnNext = document.getElementById('btn-next-email');
+
+            feedbackBox.style.display = 'block';
+
+            if (isCorrect) {
+                playDing();
+                feedbackBox.style.backgroundColor = '#DCFCE7';
+                feedbackBox.style.borderLeft = '4px solid #16A34A';
+                feedbackBox.style.color = '#14532D';
+                title.setAttribute('data-i18n', 'm4_fb_correct');
+            } else {
+                feedbackBox.style.backgroundColor = '#FEF2F2';
+                feedbackBox.style.borderLeft = '4px solid #EF4444';
+                feedbackBox.style.color = '#991B1B';
+                title.setAttribute('data-i18n', 'm4_fb_wrong');
+
+                const mockup = document.getElementById('email-mockup');
+                mockup.classList.remove('shake-anim');
+                void mockup.offsetWidth;
+                mockup.classList.add('shake-anim');
             }
 
-            playDing();
-            document.getElementById('phishing-actions').style.display = 'none';
-            document.getElementById('phishing-feedback').style.display = 'block';
+            desc.setAttribute('data-i18n', email.feedbackKey);
 
-            document.getElementById('f-domain').classList.add('flag-active');
-            document.getElementById('f-urgency').classList.add('flag-active');
-            document.getElementById('f-link').classList.add('flag-active');
+            if (typeof aplicarIdioma === "function") aplicarIdioma();
+
+            // Marcador visual de Phishing
+            if (email.isPhishing) {
+                const flags = document.querySelectorAll('.flag-text');
+                flags.forEach(f => f.classList.add('flag-active'));
+            }
+
+            // Flujo de avance
+            if (currentEmailIndex === emails.length - 1) {
+                btnNext.style.display = 'none';
+                document.getElementById('dyn-feedback-finish').style.display = 'block';
+            } else {
+                btnNext.style.display = 'block';
+            }
+        }
+
+        function nextEmail() {
+            currentEmailIndex++;
+            if (currentEmailIndex < emails.length) {
+                loadEmail();
+            }
         }
 
         // ================= LÓGICA CONTRASEÑAS & 2FA =================
@@ -572,8 +644,10 @@
             document.getElementById('sms-box').style.display = 'block';
         }
 
+        // Inicializar
         document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('ultimoModuloGuardado', 'modulo4.html');
+            loadEmail();
         });
     </script>
 </body>

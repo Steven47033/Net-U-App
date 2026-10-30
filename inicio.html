@@ -8,6 +8,54 @@
     <link rel="icon" type="image/png" href="assets/images/LOGO_U.png">
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap');
+        /* ================= TÍTULOS ALINEADOS A LA IZQUIERDA CON POPPINS ================= */
+        .welcome-text p#intro-proposito {
+            font-size: 16px; /* Letra un poco más grande */
+            color: #0F172A; /* Negro/Gris muy oscuro para máxima legibilidad */
+            font-weight: 600; /* Letra más gruesa para que resalte (Semi-bold) */
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+            max-width: 100%;
+        }
+
+        .titulo-principal {
+            font-size: 24px; /* Un poco más compacto para que el banner se vea elegante */
+            font-weight: 800;
+            color: #FFFFFF; /* Texto blanco para contrastar */
+            background: linear-gradient(135deg, var(--rbuu-blue) 0%, #3B82F6 100%); /* Fondo banner azul */
+            padding: 10px 22px; /* Espaciado interno para crear el banner */
+            border-radius: 12px; /* Bordes suaves */
+            display: inline-flex; /* Hace que el fondo abrace solo al texto, sin ir de lado a lado */
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25); /* Sombra para que resalte */
+            margin: 0 0 12px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-text p#intro-proposito {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+            max-width: 100%;
+            font-weight: 400;
+        }
+
+        .titulo-secundario {
+            font-size: 26px; /* Saludo más grande */
+            color: var(--text-main);
+            font-weight: 700;
+            margin: 20px 0 5px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-text p[data-i18n="txt_bienvenida"] {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 500;
+        }
         /* ================= VARIABLES ================= */
         :root {
             --bg-app: #F8FAFC;
@@ -37,6 +85,7 @@
             flex-direction: column;
             align-items: center; /* Mantiene el contenido centrado en PC */
         }
+
 
         /* HEADER BLANCO CON SOMBRA */
         .top-header {
@@ -268,29 +317,50 @@
             .btn-profile:active {
                 transform: scale(0.9);
             }
+
         /* 2. MEDIA QUERIES (La magia que transforma la app en Tablets y PC) */
-        @media (min-width: 768px) {
-            .top-header {
-                padding: 0 10%;
+        @media (min-width: 992px) {
+            /* Patrón universitario colorido (Libro, Lápiz, Pomodoro, Monitor) */
+            body {
+                background-color: #F1F5F9;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
+                background-position: center;
+            }
+
+            .app-content {
+                max-width: 1050px;
+                background-color: #FFFFFF;
+                box-shadow: 0 0 40px rgba(0,0,0,0.06);
+                border-left: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
             }
 
             .bottom-nav {
-                justify-content: center;
-                gap: 80px;
+                justify-content: center !important;
+                gap: 120px !important;
             }
 
             .nav-item {
-                font-size: 14px;
-                width: auto;
-                min-width: 100px;
+                width: auto !important;
+                font-size: 14px !important;
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 26px;
+                    font-size: 24px !important; /* Tamaño intermedio y equilibrado */
                 }
 
-            .app-content {
-                padding: 100px 40px 100px 40px;
+            .action-buttons {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .shortcuts-grid {
+                gap: 30px;
+            }
+
+            .flip-card {
+                height: 150px;
             }
         }
     </style>
@@ -302,22 +372,32 @@
             <img src="assets/images/LOGONET-U_tr_04.png" alt="Logo Net-U App" style="height: 80px; width: auto; max-width: 140px; object-fit: contain;">
         </a>
         <div class="header-actions">
-            <!-- Botón de Perfil -->
-            <a href="perfil.html" class="btn-profile" id="header-avatar">👤</a>
-            <!-- Botón de Idioma -->
+            <a href="perfil.html" style="text-decoration: none; display: flex; align-items: center; gap: 6px; background-color: #F1F5F9; padding: 4px 10px 4px 4px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                <span class="avatar-display" style="background-color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px;">👤</span>
+                <span style="font-size: 11px; font-weight: 700; color: #1501B3;" data-i18n="nav_perfil">Perfil</span>
+            </a>
             <button id="btn-traduccion" class="btn-lang" data-i18n="btn_lang">ES / EN</button>
         </div>
     </header>
 
     <main class="app-content">
-        <section class="welcome-text">
-            <h2 data-i18n="txt_hola">¡Hola, estudiante! 👋</h2>
-            <p data-i18n="txt_bienvenida">Encuentra tu balance entre estudio, salud y bienestar.</p>
-        </section>
+        <!-- Contenedor de Bienvenida Descartable -->
+        <div id="caja-bienvenida" style="background-color: #e0f2fe; padding: 24px; border-radius: 16px; margin-bottom: 30px; text-align: center; position: relative; transition: opacity 0.4s ease, transform 0.4s ease;">
+
+            <!-- Botón X para cerrar -->
+            <button onclick="cerrarBienvenida()" style="position: absolute; top: 12px; right: 16px; background: transparent; border: none; font-size: 26px; color: #0284c7; cursor: pointer; line-height: 1; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">&times;</button>
+
+            <h1 data-i18n="inicio_bienvenida_tit" style="color: #0369a1; font-size: 26px; font-weight: bold; margin: 0 0 15px 0;"></h1>
+            <p data-i18n="inicio_bienvenida_desc" style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0; padding: 0 10px;"></p>
+        </div>
 
         <div class="hero-banner" style="width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; background: none; padding: 0;">
             <img src="assets/images/BannerInicioNetU.jpg" data-i18n="img_banner" alt="Banner Net-U" style="width: 100%; height: auto; display: block; object-fit: cover;">
         </div>
+        <section class="welcome-text">
+            <h2 data-i18n="txt_hola" class="titulo-secundario" id="saludo-estudiante">¡Hola, estudiante! 👋</h2>
+            <p data-i18n="txt_bienvenida">Encuentra tu balance entre estudio, salud y bienestar.</p>
+        </section>
 
         <div class="action-buttons">
             <button id="btn-continuar" class="btn-primary">
@@ -415,12 +495,28 @@
     <script src="traduccion.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const savedAvatar = localStorage.getItem('netu_avatar');
-            const headerAvatar = document.getElementById('header-avatar');
-            if (savedAvatar && headerAvatar) {
-                headerAvatar.textContent = savedAvatar;
+            // Asumiendo que guardaste el avatar como 'avatarSeleccionado' en tu perfil.html
+            // Si usaste otro nombre en localStorage, cámbialo aquí.
+            const avatarGuardado = localStorage.getItem('avatarSeleccionado') || '👤';
+            const avatarElemento = document.getElementById('avatar-inicio');
+            if (avatarElemento) {
+                avatarElemento.textContent = avatarGuardado;
             }
         });
+        // Función para animar y cerrar la caja solo durante esta vista
+        function cerrarBienvenida() {
+            const caja = document.getElementById('caja-bienvenida');
+            if (caja) {
+                // 1. Hace que se desvanezca suavemente
+                caja.style.opacity = '0';
+                caja.style.transform = 'scale(0.95)';
+
+                // 2. Espera a que termine la animación para quitarlo del espacio y subir el banner
+                setTimeout(() => {
+                    caja.style.display = 'none';
+                }, 400);
+            }
+        }
     </script>
 </body>
 </html>

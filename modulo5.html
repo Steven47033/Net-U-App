@@ -31,7 +31,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-app);
-            color: var(--text-main); /* Recupera el color de todos los textos */
+            color: var(--text-main);
             margin: 0;
             display: flex;
             flex-direction: column;
@@ -40,7 +40,7 @@
 
         /* ================= HEADER ================= */
         .top-header {
-            background-color: #1501B3;
+            background-color: #1501B3; /* Azul profundo original */
             width: 100%;
             height: 60px;
             position: fixed;
@@ -51,7 +51,6 @@
             padding: 0 20px;
             z-index: 1000;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            box-sizing: border-box;
         }
 
         .btn-back {
@@ -68,23 +67,6 @@
             color: #FFFFFF;
             text-align: center;
             flex-grow: 1;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .btn-profile {
-            text-decoration: none;
-            background-color: #F1F5F9;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         .btn-lang {
@@ -107,7 +89,6 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
-            box-sizing: border-box;
         }
 
         .module-intro h2 {
@@ -122,75 +103,90 @@
             line-height: 1.5;
         }
 
-        /* ================= TARJETAS INTERACTIVAS ================= */
         .interactive-card {
             background-color: var(--bg-card);
             border-radius: 16px;
             padding: 24px 20px;
             box-shadow: var(--shadow-sm);
-            text-align: center;
         }
 
             .interactive-card h3 {
                 font-size: 15px;
                 color: var(--text-main);
                 margin-bottom: 16px;
+                text-align: center;
             }
 
-        /* --- INTERACCIÓN 1: ZONA DE CALMA --- */
+        /* --- INTERACCIÓN 1: ZONA DE CALMA (ESFERA RESPIRACIÓN) --- */
         .breathe-container {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            height: 160px;
-            margin-bottom: 20px;
-            position: relative;
+            margin: 20px 0 30px 0;
+            height: 180px;
+            justify-content: center;
         }
 
-        .breathe-circle {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background-color: #DDD6FE;
+        .orb-wrapper {
+            width: 110px;
+            height: 110px;
+            position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #1501B3;
-            font-weight: 700;
-            font-size: 14px;
-            transition: transform 4s ease-in-out, background-color 2s ease;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .breathe-orb {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #A78BFA 0%, #1501B3 100%);
+            box-shadow: 0 0 15px rgba(21, 1, 179, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 800;
+            font-size: 15px;
+            transition: transform 4s ease-in-out, background 4s ease, box-shadow 4s ease;
             z-index: 2;
         }
 
-            .breathe-circle.inhale {
+            .breathe-orb.inhale {
                 transform: scale(1.6);
-                background-color: #C4B5FD;
+                background: radial-gradient(circle, #818CF8 0%, #4F46E5 100%);
+                box-shadow: 0 0 30px rgba(79, 70, 229, 0.6);
             }
 
-            .breathe-circle.hold {
-                transform: scale(1.6);
-                background-color: #A78BFA;
-                transition: background-color 2s ease;
-            }
-
-            .breathe-circle.exhale {
+            .breathe-orb.exhale {
                 transform: scale(1);
-                background-color: #DDD6FE;
+                background: radial-gradient(circle, #A78BFA 0%, #1501B3 100%);
+                box-shadow: 0 0 15px rgba(21, 1, 179, 0.4);
             }
+
+        .orb-guide {
+            position: absolute;
+            width: 176px; /* 110 * 1.6 */
+            height: 176px;
+            border-radius: 50%;
+            border: 2px dashed #CBD5E1;
+            z-index: 1;
+            opacity: 0.5;
+        }
 
         .btn-action {
             background-color: #1501B3;
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 20px;
+            padding: 12px 32px;
+            border-radius: 24px;
             font-weight: 700;
             font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.2);
+            box-shadow: 0 4px 10px rgba(21, 1, 179, 0.2);
             transition: transform 0.1s;
-            margin-bottom: 24px;
+            display: block;
+            margin: 0 auto 24px auto;
         }
 
             .btn-action:active {
@@ -205,78 +201,112 @@
             text-align: left;
         }
 
-        /* --- INTERACCIÓN 2: QUIZ REDES DE APOYO --- */
+        /* --- INTERACCIÓN 2: QUIZ PERFILES DE APOYO --- */
         .quiz-container {
             text-align: left;
         }
 
         .quiz-question {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 16px;
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.4s ease;
         }
 
-        .quiz-options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+            .quiz-question.active {
+                display: block;
+            }
+
+            .quiz-question p {
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 12px;
+                color: var(--text-main);
+            }
 
         .btn-option {
-            background-color: #F8FAFC;
-            border: 2px solid #1501B3;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 13px;
-            color: var(--text-main);
-            font-weight: 500;
+            display: block;
+            width: 100%;
             text-align: left;
+            background-color: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
             cursor: pointer;
             transition: all 0.2s;
         }
 
-            .btn-option:hover {
+            .btn-option:hover, .btn-option:active {
                 border-color: #1501B3;
                 background-color: #F5F3FF;
+                color: #1501B3;
             }
 
-            .btn-option:active {
-                transform: scale(0.98);
-            }
-
+        /* --- MEDALLAS DE RESULTADO --- */
         .quiz-result {
             display: none;
-            background-color: #F5F3FF;
-            border-left: 4px solid var(--rbuu-purple);
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 16px;
-            animation: popIn 0.4s ease;
-            text-align: left;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
         }
 
-            .quiz-result h4 {
-                color: #1501B3;
-                margin-bottom: 8px;
+        .badge-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .badge-lobo {
+            background: linear-gradient(135deg, #94A3B8, #475569);
+        }
+
+        .badge-inde {
+            background: linear-gradient(135deg, #FCD34D, #F59E0B);
+        }
+
+        .badge-cone {
+            background: linear-gradient(135deg, #6EE7B7, #10B981);
+        }
+
+        .res-box {
+            background-color: #F8FAFC;
+            border-radius: 12px;
+            padding: 20px;
+            border-top: 4px solid #1501B3;
+        }
+
+            .res-box h4 {
                 font-size: 16px;
+                margin-bottom: 8px;
+                color: #1501B3;
             }
 
-            .quiz-result p {
+            .res-box p {
                 font-size: 13px;
-                line-height: 1.5;
-                color: var(--text-main);
+                color: var(--text-muted);
+                line-height: 1.6;
             }
 
-        @keyframes popIn {
+        @keyframes fadeIn {
             from {
-                transform: translateY(10px);
                 opacity: 0;
+                transform: translateY(5px);
             }
 
             to {
-                transform: translateY(0);
                 opacity: 1;
+                transform: translateY(0);
             }
         }
 
@@ -300,15 +330,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 33%; /* Ajuste base para celular */
+            width: 33%;
             font-size: 10px;
             font-weight: 600;
         }
 
-        .nav-item.active {
-            color: var(--rbuu-blue);
-        }
-
         .icon-placeholder {
             font-size: 22px;
             filter: grayscale(100%);
@@ -316,79 +342,56 @@
             margin-bottom: 4px;
         }
 
-        .nav-item.active .icon-placeholder {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-
         .nav-item.active {
             color: var(--rbuu-blue);
         }
 
-        .icon-placeholder {
-            font-size: 22px;
-            filter: grayscale(100%);
-            opacity: 0.6;
-            margin-bottom: 4px;
-        }
-
-        .nav-item.active .icon-placeholder {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-
-            .nav-item.active {
-                color: var(--rbuu-blue);
+            .nav-item.active .icon-placeholder {
+                filter: grayscale(0%);
+                opacity: 1;
             }
 
-        .icon-placeholder {
-            font-size: 22px;
-            filter: grayscale(100%);
-            opacity: 0.6;
-        }
+        @media (min-width: 992px) {
+            /* Patrón universitario colorido (Libro, Lápiz, Pomodoro, Monitor) */
+            body {
+                background-color: #F1F5F9;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
+                background-position: center;
+            }
 
-        .nav-item.active .icon-placeholder {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-        @media (min-width: 768px) {
-            .top-header {
-                padding: 0 10%;
+            .app-content {
+                max-width: 1050px;
+                background-color: #FFFFFF;
+                box-shadow: 0 0 40px rgba(0,0,0,0.06);
+                border-left: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
             }
 
             .bottom-nav {
-                justify-content: center;
-                gap: 80px;
+                justify-content: center !important;
+                gap: 120px !important;
             }
 
             .nav-item {
-                font-size: 14px;
-                width: auto;
-                min-width: 100px;
+                width: auto !important;
+                font-size: 14px !important;
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 26px;
+                    font-size: 24px !important;
                 }
-
-            .app-content {
-                padding: 100px 40px 100px 40px;
-            }
         }
     </style>
 </head>
 <body>
 
     <header class="top-header">
-        <a href="modulos.html" class="btn-back" data-i18n="nav_volver">
-            <span style="font-size: 18px;">←</span> Volver
-        </a>
+        <a href="modulos.html" class="btn-back" data-i18n="nav_volver"><span style="font-size: 18px;">←</span> Volver</a>
         <h1 class="header-title" data-i18n="m5_header_title">MÓDULO 5</h1>
         <button id="btn-traduccion" class="btn-lang" data-i18n="btn_lang">ES / EN</button>
     </header>
 
     <main class="app-content">
-
         <section class="module-intro">
             <h2 data-i18n="m5_intro_title">Salud Mental & Redes de Apoyo</h2>
             <p data-i18n="m5_intro_desc">Aprende a regular tu estrés académico y descubre la importancia de no aislarte frente a los retos universitarios.</p>
@@ -397,38 +400,63 @@
         <!-- INTERACCIÓN 1: ZONA DE CALMA -->
         <section class="interactive-card">
             <h3 data-i18n="m5_i1_title">1. Zona de Calma</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="m5_i1_desc">Sincroniza tu respiración con el círculo para reducir la ansiedad rápidamente.</p>
+            <p style="font-size: 13px; color: var(--text-muted); text-align: center;" data-i18n="m5_i1_desc">Sincroniza tu respiración con el círculo para reducir la ansiedad rápidamente.</p>
 
             <div class="breathe-container">
-                <div class="breathe-circle" id="breathe-circle" data-i18n="m5_circle_init">Iniciar</div>
+                <div class="orb-wrapper">
+                    <div class="orb-guide"></div>
+                    <div class="breathe-orb" id="orb" data-i18n="m5_circle_init">Iniciar</div>
+                </div>
             </div>
 
-            <button class="btn-action" id="btn-breathe" data-i18n="m5_btn_breathe_start">🌬️ Empezar Ejercicio</button>
+            <button class="btn-action" id="btn-breathe" onclick="toggleBreathing()">
+                <span data-i18n="m5_btn_breathe_start">🌬️ Empezar Ejercicio</span>
+            </button>
 
+            <!-- REPRODUCTOR SOUNDCLOUD RESTAURADO -->
             <div class="player-box">
                 <p style="font-size: 12px; font-weight: 700; margin-bottom: 8px;" data-i18n="m5_player_title">🎧 Música relajante para concentrarse</p>
                 <iframe width="100%" height="80" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/user-576179670/relaxing-studying-music-study-music-alpha-waves-for-brain-power-focus-concentration-music&color=%238B5CF6&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false" style="border-radius: 8px;"></iframe>
             </div>
         </section>
 
-        <!-- INTERACCIÓN 2: QUIZ REDES DE APOYO -->
+        <!-- INTERACCIÓN 2: QUIZ PERFILES DE APOYO -->
         <section class="interactive-card" style="border-top: 5px solid var(--rbuu-purple);">
             <h3 data-i18n="m5_i2_title">2. Quiz: Tu Perfil de Apoyo</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="m5_i2_desc">Descubre cómo manejas la presión respondiendo 3 preguntas honestas.</p>
+            <p style="font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 20px;" data-i18n="m5_i2_desc">Descubre cómo manejas la presión respondiendo 3 preguntas honestas.</p>
 
             <div class="quiz-container" id="quiz-container">
+                <!-- Las preguntas se inyectan dinámicamente con JS -->
                 <div class="quiz-question" id="quiz-question"></div>
-                <div class="quiz-options" id="quiz-options">
-                    <!-- Botones inyectados con JS -->
+                <div class="quiz-options" id="quiz-options"></div>
+            </div>
+
+            <!-- RESULTADOS -->
+            <div class="quiz-result" id="res-A">
+                <div class="badge-container badge-lobo">🐺</div>
+                <div class="res-box">
+                    <h4 data-i18n="m5_res1_title">Perfil: Lobo Solitario 🐺</h4>
+                    <p data-i18n="m5_res1_desc">Tiendes a cargar todo el peso sobre ti. Recomendación: El aislamiento aumenta la ansiedad. Empieza por compartir un pequeño problema con un compañero de confianza; notarás la diferencia.</p>
                 </div>
             </div>
 
-            <div class="quiz-result" id="quiz-result">
-                <h4 id="result-title"></h4>
-                <p id="result-text"></p>
+            <div class="quiz-result" id="res-B">
+                <div class="badge-container badge-inde">⚖️</div>
+                <div class="res-box" style="border-top-color: #F59E0B;">
+                    <h4 data-i18n="m5_res2_title">Perfil: Independiente en Proceso ⚖️</h4>
+                    <p data-i18n="m5_res2_desc">Sabes que necesitas ayuda, pero el orgullo o la pena te frenan a veces. Recomendación: No hay debilidad en pedir apoyo. Usa los foros y tutores de la universidad, están ahí para ti.</p>
+                </div>
             </div>
-        </section>
 
+            <div class="quiz-result" id="res-C">
+                <div class="badge-container badge-cone">🤝</div>
+                <div class="res-box" style="border-top-color: #10B981;">
+                    <h4 data-i18n="m5_res3_title">Perfil: Conectado 🤝</h4>
+                    <p data-i18n="m5_res3_desc">¡Excelente manejo de tus redes! Sabes reconocer cuándo una situación te supera y buscas el apoyo adecuado. Sigue cultivando la comunicación con tus compañeros y red familiar.</p>
+                </div>
+            </div>
+
+        </section>
     </main>
 
     <nav class="bottom-nav">
@@ -449,8 +477,6 @@
     <!-- SCRIPTS -->
     <script src="traduccion.js"></script>
     <script>
-        localStorage.setItem('ultimoModuloGuardado', 'modulo5.html');
-
         function playDing() {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const oscillator = audioCtx.createOscillator();
@@ -467,46 +493,48 @@
 
         // ================= LÓGICA RESPIRACIÓN =================
         const btnBreathe = document.getElementById('btn-breathe');
-        const breatheCircle = document.getElementById('breathe-circle');
+        const orb = document.getElementById('orb');
         let isBreathing = false;
         let breatheInterval;
 
-        function breatheCycle() {
-            breatheCircle.setAttribute('data-i18n', 'm5_circle_inhale');
-            breatheCircle.className = 'breathe-circle inhale';
+        function runBreathingCycle() {
+            // Inhalar (4s)
+            orb.className = 'breathe-orb inhale';
+            orb.setAttribute('data-i18n', 'm5_circle_inhale');
             if (typeof aplicarIdioma === "function") aplicarIdioma();
 
             setTimeout(() => {
                 if (!isBreathing) return;
-                breatheCircle.setAttribute('data-i18n', 'm5_circle_hold');
-                breatheCircle.className = 'breathe-circle hold';
+                // Sostener (2s)
+                orb.setAttribute('data-i18n', 'm5_circle_hold');
                 if (typeof aplicarIdioma === "function") aplicarIdioma();
 
                 setTimeout(() => {
                     if (!isBreathing) return;
-                    breatheCircle.setAttribute('data-i18n', 'm5_circle_exhale');
-                    breatheCircle.className = 'breathe-circle exhale';
+                    // Exhalar (4s)
+                    orb.className = 'breathe-orb exhale';
+                    orb.setAttribute('data-i18n', 'm5_circle_exhale');
                     if (typeof aplicarIdioma === "function") aplicarIdioma();
-                }, 2000);
 
+                }, 2000);
             }, 4000);
         }
 
-        btnBreathe.addEventListener('click', () => {
+        function toggleBreathing() {
             if (isBreathing) {
                 isBreathing = false;
                 clearInterval(breatheInterval);
-                breatheCircle.className = 'breathe-circle';
-                breatheCircle.setAttribute('data-i18n', 'm5_circle_init');
-                btnBreathe.setAttribute('data-i18n', 'm5_btn_breathe_start');
+                orb.className = 'breathe-orb';
+                orb.setAttribute('data-i18n', 'm5_circle_init');
+                btnBreathe.innerHTML = `<span data-i18n="m5_btn_breathe_start">🌬️ Empezar Ejercicio</span>`;
             } else {
                 isBreathing = true;
-                btnBreathe.setAttribute('data-i18n', 'm5_btn_breathe_stop');
-                breatheCycle();
-                breatheInterval = setInterval(breatheCycle, 10000);
+                btnBreathe.innerHTML = `<span data-i18n="m5_btn_breathe_stop">⏹️ Detener</span>`;
+                runBreathingCycle();
+                breatheInterval = setInterval(runBreathingCycle, 10000);
             }
             if (typeof aplicarIdioma === "function") aplicarIdioma();
-        });
+        }
 
         // ================= LÓGICA QUIZ =================
         const questions = [
@@ -540,12 +568,12 @@
         let totalScore = 0;
         const questionEl = document.getElementById('quiz-question');
         const optionsEl = document.getElementById('quiz-options');
-        const resultEl = document.getElementById('quiz-result');
 
         function loadQuestion() {
             if (currentQuestion < questions.length) {
                 const q = questions[currentQuestion];
                 questionEl.setAttribute('data-i18n', q.q);
+                questionEl.style.display = 'block';
                 optionsEl.innerHTML = '';
 
                 q.opts.forEach(opt => {
@@ -570,26 +598,19 @@
         function showResults() {
             document.getElementById('quiz-container').style.display = 'none';
             playDing();
-            resultEl.style.display = 'block';
 
-            const title = document.getElementById('result-title');
-            const text = document.getElementById('result-text');
+            let finalProfile = 'C';
+            if (totalScore <= 4) finalProfile = 'A';
+            else if (totalScore <= 7) finalProfile = 'B';
 
-            if (totalScore <= 4) {
-                title.setAttribute('data-i18n', 'm5_res1_title');
-                text.setAttribute('data-i18n', 'm5_res1_desc');
-            } else if (totalScore <= 7) {
-                title.setAttribute('data-i18n', 'm5_res2_title');
-                text.setAttribute('data-i18n', 'm5_res2_desc');
-            } else {
-                title.setAttribute('data-i18n', 'm5_res3_title');
-                text.setAttribute('data-i18n', 'm5_res3_desc');
-            }
-            if (typeof aplicarIdioma === "function") aplicarIdioma();
+            document.getElementById(`res-${finalProfile}`).style.display = 'block';
         }
 
-        // Iniciar
-        document.addEventListener('DOMContentLoaded', loadQuestion);
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            localStorage.setItem('ultimoModuloGuardado', 'modulo5.html');
+            loadQuestion();
+        });
 
     </script>
 </body>

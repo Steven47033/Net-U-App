@@ -30,7 +30,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-app);
-            color: var(--text-main); /* Recupera el color de todos los textos */
+            color: var(--text-main);
             margin: 0;
             display: flex;
             flex-direction: column;
@@ -68,22 +68,11 @@
             text-align: center;
             flex-grow: 1;
         }
+
         .header-actions {
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-        .btn-profile {
-            text-decoration: none;
-            background-color: #F1F5F9;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         .btn-lang {
@@ -254,6 +243,14 @@
             display: block;
         }
 
+        .ruleta-img {
+            max-width: 100%;
+            height: 140px; /* Igualamos la altura exacta de la imagen de postura */
+            object-fit: contain;
+            margin-bottom: 12px;
+            mix-blend-mode: multiply; /* Mantiene la eliminación del fondo blanco */
+        }
+
         .result-text {
             font-size: 14px;
             color: var(--text-main);
@@ -292,7 +289,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 33%; /* Ajuste base para celular */
+            width: 33%;
             font-size: 10px;
             font-weight: 600;
         }
@@ -313,43 +310,34 @@
             opacity: 1;
         }
 
-            .nav-item.active {
-                color: var(--rbuu-blue);
+        @media (min-width: 992px) {
+            body {
+                background-color: #F1F5F9;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
+                background-position: center;
             }
 
-        .icon-placeholder {
-            font-size: 22px;
-            filter: grayscale(100%);
-            opacity: 0.6;
-        }
-
-        .nav-item.active .icon-placeholder {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-        @media (min-width: 768px) {
-            .top-header {
-                padding: 0 10%;
+            .app-content {
+                max-width: 1050px;
+                background-color: #FFFFFF;
+                box-shadow: 0 0 40px rgba(0,0,0,0.06);
+                border-left: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
             }
 
             .bottom-nav {
-                justify-content: center;
-                gap: 80px;
+                justify-content: center !important;
+                gap: 120px !important;
             }
 
             .nav-item {
-                font-size: 14px;
-                width: auto;
-                min-width: 100px;
+                width: auto !important;
+                font-size: 14px !important;
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 26px;
+                    font-size: 24px !important;
                 }
-
-            .app-content {
-                padding: 100px 40px 100px 40px;
-            }
         }
     </style>
 </head>
@@ -400,16 +388,16 @@
 
         <!-- INTERACCIÓN 2: RULETA DE PAUSAS ACTIVAS -->
         <section class="interactive-card" style="border-top: 5px solid var(--rbuu-blue);">
-            <h3 data-i18n="m2_i2_title">2. Ruleta de Pausas Activas</h3>
+            <h3 data-i18n="m2_i2_title">2. Secuencia de Pausas Activas</h3>
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; text-align: center;" data-i18n="m2_roulette_desc">
-                ¿Llevas mucho tiempo sentado? Deja que la app elija un estiramiento rápido para ti.
+                ¿Llevas mucho tiempo sentado? Avanza para ver tu próximo estiramiento.
             </p>
 
-            <button class="btn-action" id="btn-roulette" data-i18n="m2_btn_roulette">Generar Estiramiento 🎲</button>
+            <button class="btn-action" id="btn-secuencia" data-i18n="m2_btn_roulette">Siguiente Estiramiento ➡️</button>
 
-            <div class="random-result" id="random-result">
-                <span class="result-icon" id="result-icon">🧘</span>
-                <p class="result-text" id="result-text"></p> <!-- El data-i18n se inyecta con JS -->
+            <div class="secuencia-result" id="secuencia-result" style="display: none; margin-top: 20px; padding: 20px; background-color: #EFF6FF; border: 2px dashed var(--rbuu-blue); border-radius: 12px; text-align: center;">
+                <span class="result-icon" id="result-icon"></span>
+                <p class="result-text" id="result-text" style="font-size: 14px; color: var(--text-main); font-weight: 500;"></p>
             </div>
         </section>
 
@@ -478,37 +466,47 @@
             }, 150);
         }
 
-        // --- Lógica de la Ruleta de Pausas Activas ---
+        // --- Lógica de Pausas Activas (Secuencia de 7 pasos) ---
         document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('ultimoModuloGuardado', 'modulo2.html');
 
-            // En vez de texto, guardamos la clave de traducción correspondiente
             const ejercicios = [
-                { icon: "🔄", i18n: "m2_ex_1" },
-                { icon: "🤷", i18n: "m2_ex_2" },
-                { icon: "👋", i18n: "m2_ex_3" },
-                { icon: "🪑", i18n: "m2_ex_4" },
-                { icon: "🧘", i18n: "m2_ex_5" },
-                { icon: "👀", i18n: "m2_ex_6" }
+                { img: "pausa1.jpg", text: "1. De pie, inclina suavemente la cabeza hacia los lados para estirar el cuello.", i18n: "m2_ex_1" },
+                { img: "pausa2.jpg", text: "2. De pie, rota los hombros hacia atrás lentamente y relaja la tensión.", i18n: "m2_ex_2" },
+                { img: "pausa3.jpg", text: "3. De pie, extiende un brazo al frente y estira la muñeca jalando los dedos.", i18n: "m2_ex_3" },
+                { img: "pausa4.jpg", text: "4. De pie, entrelaza las manos al frente y encorva un poco la espalda alta.", i18n: "m2_ex_4" },
+                { img: "pausa5.jpg", text: "5. De pie, estira ambos brazos alto por encima de la cabeza con las manos entrelazadas.", i18n: "m2_ex_5" },
+                { img: "pausa6.jpg", text: "6. De pie, cierra los ojos con fuerza por 3 segundos y luego ábrelos. Repite 3 veces.", i18n: "m2_ex_6" },
+                { img: "pausa7.jpg", text: "7. Sentado en tu silla, estira las piernas al frente y gira los tobillos 10 veces.", i18n: "m2_ex_7" }
             ];
 
-            const btnRoulette = document.getElementById('btn-roulette');
-            const resultBox = document.getElementById('random-result');
+            const btnSecuencia = document.getElementById('btn-secuencia');
+            const resultBox = document.getElementById('secuencia-result');
             const resultIcon = document.getElementById('result-icon');
             const resultText = document.getElementById('result-text');
 
-            btnRoulette.addEventListener('click', () => {
-                resultBox.classList.remove('show');
+            let indiceActual = 0;
+
+            btnSecuencia.addEventListener('click', () => {
+                resultBox.style.display = 'none';
 
                 setTimeout(() => {
-                    const aleatorio = ejercicios[Math.floor(Math.random() * ejercicios.length)];
-                    resultIcon.textContent = aleatorio.icon;
+                    const ejercicio = ejercicios[indiceActual];
 
-                    // Inyecta el atributo i18n y fuerza la traducción
-                    resultText.setAttribute('data-i18n', aleatorio.i18n);
+                    resultIcon.innerHTML = `<img src="assets/images/${ejercicio.img}" alt="Pausa ${indiceActual + 1}" class="ruleta-img">`;
+                    resultText.textContent = ejercicio.text;
+
+                    // Solo asignamos el atributo i18n, pero el texto base ya es el correcto arriba
+                    resultText.setAttribute('data-i18n', ejercicio.i18n);
+
                     if (typeof aplicarIdioma === "function") aplicarIdioma();
 
-                    resultBox.classList.add('show');
+                    resultBox.style.display = 'block';
+
+                    indiceActual++;
+                    if (indiceActual >= ejercicios.length) {
+                        indiceActual = 0;
+                    }
                 }, 50);
             });
         });

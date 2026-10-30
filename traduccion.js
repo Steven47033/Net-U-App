@@ -17,6 +17,11 @@
         "nav_modulos": "Módulos",
         "nav_creditos": "Créditos",
         "nav_volver": '<span style="font-size: 18px;">←</span> Volver',
+
+        // --- TEXTOS INICIO ---
+        "inicio_bienvenida_tit": "¡Bienvenido a Net-U App! 🚀",
+        "inicio_bienvenida_desc": "Tu ecosistema digital diseñado para potenciar tu bienestar físico, cuidar tu salud mental y organizar tu vida académica. Explora los módulos y construye hábitos saludables.",
+
         "tit_header_modulos": "MÓDULOS NET-U",
         "ruta_tit": "Ruta de Aprendizaje",
         "ruta_desc": "Selecciona un módulo interactivo para comenzar:",
@@ -46,6 +51,7 @@
         "m1_intro_title": "Salud Visual & Pantalla",
         "m1_intro_desc": "Aprende a proteger tus ojos de la fatiga visual y a configurar tu entorno digital para un mejor descanso físico y mental.",
         "m1_i1_title": "1. La Regla 20-20-20",
+        "m1_i1_desc": "Para prevenir la fatiga visual, cada 20 minutos frente a la pantalla, aparta la mirada hacia un objeto que esté a 20 pies (6 metros) de distancia, durante al menos 20 segundos.",
         "m1_btn_timer_start": "Iniciar descanso (20s)",
         "m1_btn_timer_repeat": "Repetir pausa",
         "m1_timer_msg_init": "Toca el botón para iniciar tu pausa visual.",
@@ -53,7 +59,7 @@
         "m1_timer_msg_success": "<strong>¡Excelente!</strong> Tus ojos han descansado. Ya puedes volver a la pantalla.",
         "m1_i2_title": "2. Luz Azul y Sueño",
         "m1_sim_title": "📱 Simulación de Pantalla",
-        "m1_sim_desc": "Así se ve tu celular al leer un documento o navegar en redes.",
+        "m1_sim_desc": "Así se ve tu pantalla al leer un documento o navegar en redes.",
         "m1_filter_label": "Filtro de Descanso:",
         "m1_filter_msg_off": "<strong>Filtro Desactivado:</strong> La luz azul brillante de la pantalla engaña a tu cerebro haciéndole creer que es de día, bloqueando la melatonina y dificultando el sueño.",
         "m1_filter_msg_on": "<strong>Filtro Activado:</strong> La luz cálida le avisa a tu cerebro que es hora de relajarse, permitiendo la producción de melatonina para un buen descanso.",
@@ -67,15 +73,16 @@
         "m2_check_2": "Pies planos descansando en el suelo",
         "m2_check_3": "Pantalla a la altura de los ojos",
         "m2_posture_success": "¡Excelente! Tu espalda te lo agradecerá. ✨",
-        "m2_i2_title": "2. Ruleta de Pausas Activas",
-        "m2_roulette_desc": "¿Llevas mucho tiempo sentado? Deja que la app elija un estiramiento rápido para ti.",
-        "m2_btn_roulette": "Generar Estiramiento 🎲",
-        "m2_ex_1": "Gira el cuello suavemente formando círculos, 5 veces por lado.",
-        "m2_ex_2": "Sube los hombros hacia las orejas, sostén 3 segundos y suelta. Repite 5 veces.",
-        "m2_ex_3": "Estira los brazos al frente y abre y cierra las manos rápidamente por 15 segundos.",
-        "m2_ex_4": "Sin levantarte, estira las piernas y gira los tobillos hacia afuera 10 veces.",
-        "m2_ex_5": "Estira los brazos hacia arriba como si quisieras tocar el techo durante 10 segundos.",
-        "m2_ex_6": "Cierra los ojos con fuerza por 3 segundos y luego ábrelos relajados. Repite 3 veces.",
+        "m2_i2_title": "2. Secuencia de Pausas Activas",
+        "m2_roulette_desc": "¿Llevas mucho tiempo sentado? Avanza para ver tu próximo estiramiento.",
+        "m2_btn_roulette": "Siguiente Estiramiento ➡️",
+        "m2_ex_1": "1. De pie, inclina suavemente la cabeza hacia los lados para estirar el cuello.",
+        "m2_ex_2": "2. De pie, rota los hombros hacia atrás lentamente y relaja la tensión.",
+        "m2_ex_3": "3. De pie, extiende un brazo al frente y estira la muñeca jalando los dedos.",
+        "m2_ex_4": "4. De pie, entrelaza las manos al frente y encorva un poco la espalda alta.",
+        "m2_ex_5": "5. De pie, estira ambos brazos alto por encima de la cabeza con las manos entrelazadas.",
+        "m2_ex_6": "6. De pie, cierra los ojos con fuerza por 3 segundos y luego ábrelos relajados. Repite 3 veces.",
+        "m2_ex_7": "7. Sentado en tu silla, estira las piernas al frente y gira los tobillos 10 veces.",
 
         // --- TEXTOS MÓDULO 3 (ESPAÑOL) ---
         "m3_header_title": "MÓDULO 3",
@@ -91,7 +98,6 @@
         "m3_pomo_empty": "Inicia una sesión para ganar tomates",
         "m3_alert_break": "¡Buen trabajo! Es hora de un descanso.",
         "m3_alert_focus": "Descanso terminado. ¡A enfocarse de nuevo!",
-
         "m3_i2_title": "2. Clasificador Eisenhower",
         "m3_eisen_desc": "Toca a qué cuadrante pertenece la siguiente tarea:",
         "m3_btn_do": "HACER YA",
@@ -102,7 +108,6 @@
         "m3_sub_delegate": "(Urgente + No Importante)",
         "m3_btn_delete": "ELIMINAR",
         "m3_sub_delete": "(No Urgente + No Importante)",
-
         "m3_task_1": '"Entrega del proyecto de grado para esta medianoche"',
         "m3_hint_1": "Pista: Si no lo haces hoy, repruebas.",
         "m3_task_2": '"Estudiar para el examen parcial de la próxima semana"',
@@ -120,24 +125,44 @@
         "m4_intro_desc": "Protege tus datos académicos y personales reconociendo amenazas digitales y creando barreras de seguridad sólidas.",
         "m4_i1_title": "1. Simulador de Phishing",
         "m4_phishing_desc": "Lee el siguiente correo y decide si es real o una estafa:",
+
         "m4_mail_from": "De:",
         "m4_mail_subject": "Asunto:",
-        "m4_mail_subj_txt": "⚠️ AVISO: Bloqueo de cuenta institucional",
-        "m4_mail_greet": "Estimado estudiante,",
-        "m4_mail_body_1": "Hemos detectado actividad inusual. Tu cuenta será eliminada en",
-        "m4_mail_body_2": "12 horas",
-        "m4_mail_body_3": "Ingresa tus datos inmediatamente aquí:",
+
+        // Correos Módulo 4
+        "m4_em1_from": "<span class='flag-text'>soporte-urgente@unad-verificacion.xyz</span>",
+        "m4_em1_subj": "⚠️ AVISO: Bloqueo de cuenta institucional",
+        "m4_em1_body": "Estimado estudiante,<br><br>Hemos detectado actividad inusual. Tu cuenta será eliminada en <span class='flag-text'>12 horas</span>.<br><br>Ingresa tus datos inmediatamente aquí:<br><span class='flag-text' style='color: #2563EB;'>http://login-seguro-estudiantes-update.com</span>",
+        "m4_em1_fb": "<strong>Análisis:</strong> Dominio falso (.xyz en lugar de .edu.co), tono de urgencia extrema y un enlace que no dirige al sitio web oficial de la universidad.",
+
+        "m4_em2_from": "notificaciones@unad.edu.co",
+        "m4_em2_subj": "Recordatorio: Entrega de actividad Fase 3",
+        "m4_em2_body": "Hola Estudiante,<br><br>Te recordamos que la Fase 3 de tu curso está próxima a vencer. Recuerda subir tu documento al entorno de evaluación antes de la fecha límite (Viernes 23:55).<br><br>Saludos cordiales,<br>Equipo de Soporte Académico.",
+        "m4_em2_fb": "<strong>Análisis:</strong> El correo es genuino. Proviene de un dominio oficial (.edu.co), no solicita contraseñas ni datos sensibles y proporciona información académica rutinaria.",
+
+        "m4_em3_from": "<span class='flag-text'>admin@spotify-premium-promo.com</span>",
+        "m4_em3_subj": "Tu pago ha fallado - Actualiza tu tarjeta",
+        "m4_em3_body": "Hola,<br><br>No pudimos procesar tu último pago. Tu cuenta premium será <span class='flag-text'>cancelada hoy</span>.<br><br>Actualiza tu método de pago haciendo clic aquí:<br><span class='flag-text' style='color: #2563EB;'>http://spotify-billing-update-now.com/login</span>",
+        "m4_em3_fb": "<strong>Análisis:</strong> Es un fraude común. Usa el pánico financiero para que actúes rápido, y el dominio del remitente no es el oficial de la plataforma.",
+
+        "m4_em4_from": "biblioteca@unad.edu.co",
+        "m4_em4_subj": "Préstamo de material bibliográfico por vencer",
+        "m4_em4_body": "Estimado(a) estudiante,<br><br>El libro 'Fundamentos de Ciberseguridad' que solicitaste debe ser devuelto en los próximos 3 días hábiles.<br><br>Acércate a tu sede más cercana para realizar la devolución física.",
+        "m4_em4_fb": "<strong>Análisis:</strong> Es un mensaje seguro. Informa sobre un proceso legítimo sin enlaces de captura de datos ni amenazas digitales.",
+
+        "m4_em5_from": "<span class='flag-text'>becas-internacionales@study-abroad-free.net</span>",
+        "m4_em5_subj": "¡Felicidades! Has ganado una beca completa",
+        "m4_em5_body": "Estimado alumno,<br><br>Fuiste seleccionado para una beca del 100% en el extranjero. Para reclamarla, <span class='flag-text'>debes pagar una cuota administrativa de $50 USD</span>.<br><br>Inicia tu proceso de pago aquí:<br><span class='flag-text' style='color: #2563EB;'>http://pay-scholarship-fee-now.net</span>",
+        "m4_em5_fb": "<strong>Análisis:</strong> Estafa clásica de 'premio adelantado'. Las becas reales nunca te piden transferir dinero para poder recibirlas.",
+
+        // Alertas Dinámicas Módulo 4
+        "m4_fb_correct": "¡Correcto! Excelente deducción. ✅",
+        "m4_fb_wrong": "¡Cuidado! Te has equivocado. ❌",
+        "m4_fb_finish": "<br><br><strong style='color: var(--rbuu-blue);'>¡Felicidades! 🎉 Has completado el simulador y ahora eres más seguro(a) en la red.</strong>",
+        "m4_btn_next": "Siguiente Correo ➡️",
+
         "m4_btn_safe": "✅ Es Seguro",
         "m4_btn_phish": "🚨 Es Phishing",
-        "m4_alert_wrong": "¡Cuidado! Este correo es falso. Revisa el remitente y el enlace.",
-        "m4_fb_title": "¡Correcto! Evitaste el ataque.",
-        "m4_fb_b1_t": "Dominio falso:",
-        "m4_fb_b1_d": "La universidad usa .edu.co, no .xyz.",
-        "m4_fb_b2_t": "Tono de urgencia:",
-        "m4_fb_b2_d": 'Te presionan con "12 horas" para asustarte.',
-        "m4_fb_b3_t": "Enlace dudoso:",
-        "m4_fb_b3_d": "No lleva al sitio oficial de la universidad.",
-
         "m4_i2_title": "2. Creador de Seguridad Total",
         "m4_pwd_desc": "Toca los bloques para construir una contraseña segura:",
         "m4_pwd_weak": "🔓 Estado: Débil",
@@ -165,25 +190,20 @@
         "m5_btn_breathe_start": "🌬️ Empezar Ejercicio",
         "m5_btn_breathe_stop": "⏹️ Detener",
         "m5_player_title": "🎧 Música relajante para concentrarse",
-
         "m5_i2_title": "2. Quiz: Tu Perfil de Apoyo",
         "m5_i2_desc": "Descubre cómo manejas la presión respondiendo 3 preguntas honestas.",
-
         "m5_q1": "1. ¿Qué sueles hacer cuando la carga académica de la universidad te supera?",
         "m5_q1_o1": "A. Me aíslo de todo y dejo de responder mensajes.",
         "m5_q1_o2": "B. Intento resolverlo todo yo solo(a) aunque no duerma.",
         "m5_q1_o3": "C. Hablo con compañeros o tutores para buscar una salida.",
-
         "m5_q2": "2. Si tienes un problema personal que afecta tus estudios, ¿qué haces?",
         "m5_q2_o1": "A. Lo guardo para mí, a nadie le importan mis problemas.",
         "m5_q2_o2": "B. Trato de separar mi vida personal de la académica sin éxito.",
         "m5_q2_o3": "C. Busco apoyo en mi familia, amigos o bienestar universitario.",
-
         "m5_q3": "3. ¿Cómo te sientes al compartir tu estrés con otras personas?",
         "m5_q3_o1": "A. Siento que es una pérdida de tiempo o me juzgarán.",
         "m5_q3_o2": "B. Me alivia un poco, pero me cuesta mucho iniciar la charla.",
         "m5_q3_o3": "C. Siento que me quita un peso de encima de inmediato.",
-
         "m5_res1_title": "Perfil: Lobo Solitario 🐺",
         "m5_res1_desc": "Tiendes a cargar todo el peso sobre ti. <strong>Recomendación:</strong> El aislamiento aumenta la ansiedad. Empieza por compartir un pequeño problema con un compañero de confianza; notarás la diferencia.",
         "m5_res2_title": "Perfil: Independiente en Proceso ⚖️",
@@ -206,6 +226,10 @@
         "c_c3_ref1": "<strong>Estrés Académico:</strong><br>Barraza, A. (2007). El estrés académico en alumnos de educación media superior: Un estudio comparativo. <em>Revista Electrónica Psicología Científica</em>",
         "c_c3_ref2": "<strong>Gestión del Tiempo:</strong><br>Misra, R., & McKean, M. (2000). College students' academic stress and its relation to their anxiety, time management, and leisure satisfaction. <em>American Journal of Health Studies</em>, 16(1), 41-51.",
         "c_c3_ref3": "<strong>Procrastinación:</strong><br>Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. <em>Psychological Bulletin</em>, 133(1), 65-94.",
+        "c_c4_title": "Recursos Multimedia",
+        "c_c4_audio": "<strong>Audio de Relajación (Módulo 5):</strong><br>User-576179670. (s.f.). <em>Relaxing studying music, study music, alpha waves for brain power, focus, concentration music</em> [Archivo de audio]. SoundCloud. https://soundcloud.com/user-576179670/relaxing-studying-music-study-music-alpha-waves-for-brain-power-focus-concentration-music",
+        "c_c4_images": "<strong>Diseño Gráfico e Ilustraciones:</strong><br>Los recursos visuales, logotipos, avatares y secuencias gráficas fueron diseñados, generados o adaptados específicamente para el entorno de Net-U App.",
+        "c_c4_banner": "<strong>Fotografía de Banner:</strong><br>Delot, L. (s.f.). <em>[Mujer usando una tableta]</em> [Fotografía]. Pexels. https://www.pexels.com/es-es/foto/mujer-tableta-tablet-pastilla-16420193/",
 
         //TEXTOS INTRO Y PERFIL ESPAÑOL//
         "intro_slogan": "Tu espacio de bienestar y organización universitaria",
@@ -237,6 +261,11 @@
         "nav_modulos": "Modules",
         "nav_creditos": "Credits",
         "nav_volver": '<span style="font-size: 18px;">←</span> Back',
+
+        // --- TEXTOS INICIO ---
+        "inicio_bienvenida_tit": "Welcome to Net-U App! 🚀",
+        "inicio_bienvenida_desc": "Your digital ecosystem designed to boost your physical well-being, take care of your mental health, and organize your academic life. Explore the modules and build healthy habits.",
+
         "tit_header_modulos": "NET-U MODULES",
         "ruta_tit": "Learning Path",
         "ruta_desc": "Select an interactive module to begin:",
@@ -266,6 +295,7 @@
         "m1_intro_title": "Visual Health & Screen",
         "m1_intro_desc": "Learn to protect your eyes from digital eye strain and configure your digital environment for better physical and mental rest.",
         "m1_i1_title": "1. The 20-20-20 Rule",
+        "m1_i1_desc": "To prevent digital eye strain, every 20 minutes in front of the screen, look away at an object that is 20 feet (6 meters) away for at least 20 seconds.",
         "m1_btn_timer_start": "Start break (20s)",
         "m1_btn_timer_repeat": "Repeat break",
         "m1_timer_msg_init": "Tap the button to start your visual break.",
@@ -273,7 +303,7 @@
         "m1_timer_msg_success": "<strong>Excellent!</strong> Your eyes have rested. You can now return to the screen.",
         "m1_i2_title": "2. Blue Light and Sleep",
         "m1_sim_title": "📱 Screen Simulation",
-        "m1_sim_desc": "This is how your phone looks when reading a document or browsing social media.",
+        "m1_sim_desc": "This is how your screen looks when reading a document or browsing social media.",
         "m1_filter_label": "Rest Filter:",
         "m1_filter_msg_off": "<strong>Filter Off:</strong> Bright blue light from the screen tricks your brain into thinking it's daytime, blocking melatonin and making sleep difficult.",
         "m1_filter_msg_on": "<strong>Filter On:</strong> Warm light signals your brain that it's time to relax, allowing melatonin production for a good night's rest.",
@@ -287,15 +317,16 @@
         "m2_check_2": "Feet resting flat on the floor",
         "m2_check_3": "Screen at eye level",
         "m2_posture_success": "Excellent! Your back will thank you. ✨",
-        "m2_i2_title": "2. Active Breaks Roulette",
-        "m2_roulette_desc": "Been sitting too long? Let the app choose a quick stretch for you.",
-        "m2_btn_roulette": "Generate Stretch 🎲",
-        "m2_ex_1": "Gently roll your neck in circles, 5 times each side.",
-        "m2_ex_2": "Bring your shoulders up to your ears, hold for 3 seconds, and release. Repeat 5 times.",
-        "m2_ex_3": "Stretch your arms in front of you and quickly open and close your hands for 15 seconds.",
-        "m2_ex_4": "Without standing up, stretch your legs and rotate your ankles outward 10 times.",
-        "m2_ex_5": "Stretch your arms upward as if trying to touch the ceiling for 10 seconds.",
-        "m2_ex_6": "Squeeze your eyes shut for 3 seconds, then open them relaxed. Repeat 3 times.",
+        "m2_i2_title": "2. Active Break Sequence",
+        "m2_roulette_desc": "Been sitting too long? Move forward to see your next stretch.",
+        "m2_btn_roulette": "Next Stretch ➡️",
+        "m2_ex_1": "1. Standing, gently tilt your head side to side to stretch your neck.",
+        "m2_ex_2": "2. Standing, slowly roll your shoulders backward and release tension.",
+        "m2_ex_3": "3. Standing, extend one arm forward and stretch your wrist by pulling your fingers.",
+        "m2_ex_4": "4. Standing, interlock your hands in front and slightly round your upper back.",
+        "m2_ex_5": "5. Standing, stretch both arms high above your head with hands interlocked.",
+        "m2_ex_6": "6. Standing, squeeze your eyes shut for 3 seconds, then open them relaxed. Repeat 3 times.",
+        "m2_ex_7": "7. Seated in your chair, extend your legs forward and rotate your ankles 10 times.",
 
         // --- TEXTOS MÓDULO 3 (INGLÉS) ---
         "m3_header_title": "MODULE 3",
@@ -311,7 +342,6 @@
         "m3_pomo_empty": "Start a session to earn tomatoes",
         "m3_alert_break": "Good job! It's time for a break.",
         "m3_alert_focus": "Break is over. Back to focus!",
-
         "m3_i2_title": "2. Eisenhower Matrix",
         "m3_eisen_desc": "Tap the quadrant where the following task belongs:",
         "m3_btn_do": "DO IT NOW",
@@ -322,7 +352,6 @@
         "m3_sub_delegate": "(Urgent + Not Important)",
         "m3_btn_delete": "DELETE IT",
         "m3_sub_delete": "(Not Urgent + Not Important)",
-
         "m3_task_1": '"Submit final degree project by midnight tonight"',
         "m3_hint_1": "Hint: If you don't do it today, you fail.",
         "m3_task_2": '"Study for next week\'s midterm exam"',
@@ -340,24 +369,44 @@
         "m4_intro_desc": "Protect your academic and personal data by recognizing digital threats and creating solid security barriers.",
         "m4_i1_title": "1. Phishing Simulator",
         "m4_phishing_desc": "Read the following email and decide if it's real or a scam:",
+
         "m4_mail_from": "From:",
         "m4_mail_subject": "Subject:",
-        "m4_mail_subj_txt": "⚠️ NOTICE: Institutional account block",
-        "m4_mail_greet": "Dear student,",
-        "m4_mail_body_1": "We have detected unusual activity. Your account will be deleted in",
-        "m4_mail_body_2": "12 hours",
-        "m4_mail_body_3": "Enter your details immediately here:",
+
+        // Correos Módulo 4
+        "m4_em1_from": "<span class='flag-text'>urgent-support@unad-verification.xyz</span>",
+        "m4_em1_subj": "⚠️ NOTICE: Institutional account block",
+        "m4_em1_body": "Dear student,<br><br>We have detected unusual activity. Your account will be deleted in <span class='flag-text'>12 hours</span>.<br><br>Enter your details immediately here:<br><span class='flag-text' style='color: #2563EB;'>http://login-secure-students-update.com</span>",
+        "m4_em1_fb": "<strong>Analysis:</strong> Fake domain (.xyz instead of .edu.co), extreme urgency tone, and a link that does not redirect to the official university website.",
+
+        "m4_em2_from": "notifications@unad.edu.co",
+        "m4_em2_subj": "Reminder: Phase 3 activity submission",
+        "m4_em2_body": "Hi Student,<br><br>We remind you that Phase 3 of your course is about to expire. Remember to upload your document to the evaluation environment before the deadline (Friday 23:55).<br><br>Best regards,<br>Academic Support Team.",
+        "m4_em2_fb": "<strong>Analysis:</strong> The email is genuine. It comes from an official domain (.edu.co), does not request passwords or sensitive data, and provides routine academic information.",
+
+        "m4_em3_from": "<span class='flag-text'>admin@spotify-premium-promo.com</span>",
+        "m4_em3_subj": "Your payment failed - Update your card",
+        "m4_em3_body": "Hi,<br><br>We couldn't process your last payment. Your premium account will be <span class='flag-text'>canceled today</span>.<br><br>Update your payment method by clicking here:<br><span class='flag-text' style='color: #2563EB;'>http://spotify-billing-update-now.com/login</span>",
+        "m4_em3_fb": "<strong>Analysis:</strong> It's a common fraud. It uses financial panic to make you act fast, and the sender's domain is not the platform's official one.",
+
+        "m4_em4_from": "library@unad.edu.co",
+        "m4_em4_subj": "Library material loan about to expire",
+        "m4_em4_body": "Dear student,<br><br>The book 'Cybersecurity Fundamentals' you requested must be returned within the next 3 business days.<br><br>Go to your nearest campus to make the physical return.",
+        "m4_em4_fb": "<strong>Analysis:</strong> It is a safe message. It informs about a legitimate process without data capture links or digital threats.",
+
+        "m4_em5_from": "<span class='flag-text'>international-scholarships@study-abroad-free.net</span>",
+        "m4_em5_subj": "Congratulations! You have won a full scholarship",
+        "m4_em5_body": "Dear student,<br><br>You were selected for a 100% scholarship abroad. To claim it, <span class='flag-text'>you must pay an administrative fee of $50 USD</span>.<br><br>Start your payment process here:<br><span class='flag-text' style='color: #2563EB;'>http://pay-scholarship-fee-now.net</span>",
+        "m4_em5_fb": "<strong>Analysis:</strong> Classic 'advance fee' scam. Real scholarships never ask you to transfer money to receive them.",
+
+        // Alertas Dinámicas Módulo 4
+        "m4_fb_correct": "Correct! Excellent deduction. ✅",
+        "m4_fb_wrong": "Careful! You were wrong. ❌",
+        "m4_fb_finish": "<br><br><strong style='color: var(--rbuu-blue);'>Congratulations! 🎉 You have completed the simulator and are now safer online.</strong>",
+        "m4_btn_next": "Next Email ➡️",
+
         "m4_btn_safe": "✅ It's Safe",
         "m4_btn_phish": "🚨 It's Phishing",
-        "m4_alert_wrong": "Careful! This email is fake. Check the sender and the link.",
-        "m4_fb_title": "Correct! You avoided the attack.",
-        "m4_fb_b1_t": "Fake domain:",
-        "m4_fb_b1_d": "The university uses .edu.co, not .xyz.",
-        "m4_fb_b2_t": "Urgency tone:",
-        "m4_fb_b2_d": 'They pressure you with "12 hours" to scare you.',
-        "m4_fb_b3_t": "Sketchy link:",
-        "m4_fb_b3_d": "It doesn't lead to the university's official site.",
-
         "m4_i2_title": "2. Total Security Creator",
         "m4_pwd_desc": "Tap the blocks to build a strong password:",
         "m4_pwd_weak": "🔓 Status: Weak",
@@ -385,25 +434,20 @@
         "m5_btn_breathe_start": "🌬️ Start Exercise",
         "m5_btn_breathe_stop": "⏹️ Stop",
         "m5_player_title": "🎧 Focus Audio (Chill Music)",
-
         "m5_i2_title": "2. Quiz: Your Support Profile",
         "m5_i2_desc": "Find out how you handle pressure by honestly answering 3 questions.",
-
         "m5_q1": "1. What do you usually do when university workload overwhelms you?",
         "m5_q1_o1": "A. I isolate myself and stop replying to messages.",
         "m5_q1_o2": "B. I try to solve everything on my own even if I lose sleep.",
         "m5_q1_o3": "C. I talk to classmates or tutors to find a solution.",
-
         "m5_q2": "2. If a personal problem affects your studies, what do you do?",
         "m5_q2_o1": "A. I keep it to myself, nobody cares about my problems.",
         "m5_q2_o2": "B. I try to separate personal life from academic life without success.",
         "m5_q2_o3": "C. I seek support from family, friends, or university wellness.",
-
         "m5_q3": "3. How do you feel when sharing your stress with others?",
         "m5_q3_o1": "A. I feel like it's a waste of time or they'll judge me.",
         "m5_q3_o2": "B. It relieves me a bit, but it's very hard for me to start the talk.",
         "m5_q3_o3": "C. I feel a weight lifted off my shoulders immediately.",
-
         "m5_res1_title": "Profile: Lone Wolf 🐺",
         "m5_res1_desc": "You tend to carry all the weight on yourself. <strong>Recommendation:</strong> Isolation increases anxiety. Start by sharing a small problem with a trusted classmate; you'll notice the difference.",
         "m5_res2_title": "Profile: Independent in Progress ⚖️",
@@ -426,6 +470,10 @@
         "c_c3_ref1": "<strong>Academic Stress:</strong><br>Barraza, A. (2007). El estrés académico en alumnos de educación media superior: Un estudio comparativo. <em>Revista Electrónica Psicología Científica</em>",
         "c_c3_ref2": "<strong>Time Management:</strong><br>Misra, R., & McKean, M. (2000). College students' academic stress and its relation to their anxiety, time management, and leisure satisfaction. <em>American Journal of Health Studies</em>, 16(1), 41-51.",
         "c_c3_ref3": "<strong>Procrastination:</strong><br>Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. <em>Psychological Bulletin</em>, 133(1), 65-94.",
+        "c_c4_title": "Multimedia Resources",
+        "c_c4_audio": "<strong>Relaxation Audio (Module 5):</strong><br>User-576179670. (n.d.). <em>Relaxing studying music, study music, alpha waves for brain power, focus, concentration music</em> [Audio file]. SoundCloud. https://soundcloud.com/user-576179670/relaxing-studying-music-study-music-alpha-waves-for-brain-power-focus-concentration-music",
+        "c_c4_images": "<strong>Graphic Design & Illustrations:</strong><br>All visual resources, logos, avatars, and graphic sequences were specifically designed, generated, or adapted for the Net-U App environment.",
+        "c_c4_banner": "<strong>Banner Photography:</strong><br>Delot, L. (n.d.). <em>[Woman using a tablet]</em> [Photograph]. Pexels. https://www.pexels.com/es-es/foto/mujer-tableta-tablet-pastilla-16420193/",
 
         //TEXTOS INTRO Y PERFIL INGLES//
         "intro_slogan": "Your space for university wellness and organization",
@@ -442,24 +490,15 @@
 };
 
 function aplicarIdioma() {
-    // Lee el idioma guardado, o usa 'es' por defecto
     const idioma = localStorage.getItem('NetU_Idioma') || 'es';
-
-    // Busca todos los elementos HTML marcados para traducir
     const elementos = document.querySelectorAll('[data-i18n]');
 
     elementos.forEach(el => {
         const clave = el.getAttribute('data-i18n');
-
-        // Verifica si la clave existe en el diccionario
         if (diccionario[idioma] && diccionario[idioma][clave]) {
-
-            // Si el elemento es una IMAGEN, cambia su ruta (src)
             if (el.tagName.toLowerCase() === 'img') {
                 el.src = diccionario[idioma][clave];
-            }
-            // Si es texto o botón, cambia su contenido HTML
-            else {
+            } else {
                 el.innerHTML = diccionario[idioma][clave];
             }
         }
@@ -471,17 +510,27 @@ function alternarIdioma(e) {
     const idiomaActual = localStorage.getItem('NetU_Idioma') || 'es';
     const nuevoIdioma = idiomaActual === 'es' ? 'en' : 'es';
 
-    // Guarda el nuevo idioma en la memoria y actualiza la pantalla
     localStorage.setItem('NetU_Idioma', nuevoIdioma);
     aplicarIdioma();
 }
 
-// Ejecuta la traducción apenas carga la página
+// Función para cargar el avatar en cualquier página
+function cargarAvatar() {
+    // Busca la llave correcta del localStorage
+    const avatarGuardado = localStorage.getItem('netu_avatar') || '👤';
+
+    // Inyecta el emoji en cualquier elemento que tenga la clase avatar-display
+    const avatares = document.querySelectorAll('.avatar-display');
+    avatares.forEach(avatar => {
+        avatar.textContent = avatarGuardado;
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     aplicarIdioma();
+    cargarAvatar();
 
-    // Vincula el botón de ES/EN en el header
-    const btnTraduccion = document.getElementById('btn-traduccion');
+    const btnTraduccion = document.getElementById('btn-traduccion') || document.getElementById('btn-lang');
     if (btnTraduccion) {
         btnTraduccion.addEventListener('click', alternarIdioma);
     }
