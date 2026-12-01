@@ -69,12 +69,6 @@
             flex-grow: 1;
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         .btn-lang {
             background-color: #F1F5F9;
             color: var(--rbuu-orange);
@@ -91,7 +85,7 @@
             width: 100%;
             max-width: 900px;
             min-height: 100vh;
-            padding: 80px 20px 90px 20px;
+            padding: 80px 20px 95px 20px;
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -99,13 +93,13 @@
         }
 
         .module-intro h2 {
-            font-size: 18px;
+            font-size: 19px;
             color: var(--rbuu-orange);
             margin-bottom: 8px;
         }
 
         .module-intro p {
-            font-size: 14px;
+            font-size: 14.5px;
             color: var(--text-muted);
             line-height: 1.5;
         }
@@ -120,23 +114,24 @@
         }
 
             .interactive-card h3 {
-                font-size: 15px;
+                font-size: 16px;
                 color: var(--text-main);
-                margin-bottom: 16px;
+                margin-bottom: 14px;
             }
 
         /* --- INTERACCIÓN 1: POMODORO --- */
         .pomodoro-modes {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 20px;
         }
 
         .btn-mode {
             background-color: #F1F5F9;
             border: none;
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 20px;
             font-size: 13px;
             font-weight: 600;
@@ -150,7 +145,11 @@
                 color: white;
             }
 
-        /* Animaciones para el Reloj */
+            .btn-mode.break-mode.active {
+                background-color: var(--rbuu-green);
+                color: white;
+            }
+
         @keyframes pulse-ring-orange {
             0% {
                 box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.3);
@@ -180,17 +179,18 @@
         }
 
         .timer-circle {
-            width: 160px;
-            height: 160px;
+            width: 168px;
+            height: 168px;
             border-radius: 50%;
             border: 8px solid #F1F5F9;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             font-size: 44px;
             font-weight: 800;
             color: var(--text-main);
-            margin: 0 auto 20px;
+            margin: 0 auto 18px;
             transition: border-color 0.3s ease;
         }
 
@@ -204,23 +204,41 @@
                 animation: pulse-ring-green 2s infinite;
             }
 
+        .pomo-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
         .btn-action {
             background-color: var(--text-main);
             color: white;
             border: none;
-            padding: 14px 32px;
+            padding: 13px 28px;
             border-radius: 24px;
             font-weight: 700;
             font-size: 15px;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(0,0,0,0.15);
             transition: transform 0.1s;
-            margin-bottom: 16px;
         }
 
             .btn-action:active {
                 transform: scale(0.96);
             }
+
+        .btn-reset-pomo {
+            background-color: #F1F5F9;
+            color: var(--text-muted);
+            border: none;
+            padding: 13px 16px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
 
         .tomato-counter {
             background-color: #FFF7ED;
@@ -231,7 +249,63 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-wrap: wrap;
             gap: 8px;
+        }
+
+        /* --- TARJETA DE PAUSA ACTIVA INTEGRADA (POST-POMODORO) --- */
+        .active-break-box {
+            display: none;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%);
+            border: 2px solid var(--rbuu-green);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+
+            .active-break-box.visible {
+                display: block;
+            }
+
+            .active-break-box h4 {
+                font-size: 15px;
+                color: #14532D;
+                margin-bottom: 6px;
+            }
+
+            .active-break-box p {
+                font-size: 13.5px;
+                color: #334155;
+                margin-bottom: 12px;
+            }
+
+        .break-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-eye-break {
+            background-color: var(--rbuu-green);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-calm-link {
+            background-color: var(--rbuu-blue);
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
         }
 
         /* --- INTERACCIÓN 2: MATRIZ EISENHOWER --- */
@@ -239,12 +313,12 @@
             background-color: #EFF6FF;
             border: 2px dashed var(--rbuu-blue);
             border-radius: 12px;
-            padding: 20px;
+            padding: 18px;
             font-size: 15px;
             font-weight: 600;
             color: var(--text-main);
-            margin-bottom: 20px;
-            min-height: 100px;
+            margin-bottom: 18px;
+            min-height: 90px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -306,10 +380,10 @@
         }
 
         .matrix-feedback {
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
-            margin-top: 16px;
-            height: 20px;
+            margin-top: 14px;
+            min-height: 20px;
         }
 
         @keyframes shake {
@@ -334,6 +408,125 @@
             animation: shake 0.4s ease;
         }
 
+        /* --- PLANEADOR PERSONAL EISENHOWER --- */
+        .custom-planner {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+            .custom-planner h4 {
+                font-size: 15px;
+                color: var(--rbuu-blue);
+                margin-bottom: 6px;
+                text-align: center;
+            }
+
+            .custom-planner p {
+                font-size: 13px;
+                color: var(--text-muted);
+                margin-bottom: 12px;
+                text-align: center;
+            }
+
+        .planner-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .planner-input {
+            flex: 1 1 220px;
+            padding: 10px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+            .planner-input:focus {
+                border-color: var(--rbuu-blue);
+            }
+
+        .planner-select {
+            flex: 1 1 160px;
+            padding: 10px 12px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            background-color: white;
+        }
+
+        .btn-add-task {
+            background-color: var(--rbuu-blue);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        .saved-tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .saved-task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #F8FAFC;
+            border-left: 4px solid var(--rbuu-blue);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            gap: 10px;
+        }
+
+            .saved-task-item.q-hacer {
+                border-left-color: #EF4444;
+            }
+
+            .saved-task-item.q-planificar {
+                border-left-color: var(--rbuu-blue);
+            }
+
+            .saved-task-item.q-delegar {
+                border-left-color: var(--rbuu-orange);
+            }
+
+            .saved-task-item.q-eliminar {
+                border-left-color: #64748B;
+            }
+
+        .task-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .btn-del-task {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+            .btn-del-task:hover {
+                color: #EF4444;
+            }
+
         /* ================= NAVEGACIÓN INFERIOR ================= */
         .bottom-nav {
             background-color: var(--bg-card);
@@ -355,7 +548,7 @@
             flex-direction: column;
             align-items: center;
             width: 33%;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
         }
 
@@ -375,11 +568,13 @@
                 opacity: 1;
             }
 
+        /* ================= ADAPTACIÓN Y LEGIBILIDAD ESCRITORIO ================= */
         @media (min-width: 992px) {
             body {
                 background-color: #F1F5F9;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
                 background-position: center;
+                font-size: 16px;
             }
 
             .app-content {
@@ -388,6 +583,35 @@
                 box-shadow: 0 0 40px rgba(0,0,0,0.06);
                 border-left: 1px solid #E2E8F0;
                 border-right: 1px solid #E2E8F0;
+            }
+
+            .module-intro h2 {
+                font-size: 22px;
+            }
+
+            .module-intro p {
+                font-size: 16px;
+            }
+
+            .interactive-card h3 {
+                font-size: 18px;
+            }
+
+            .btn-mode {
+                font-size: 14px;
+                padding: 9px 16px;
+            }
+
+            .task-card {
+                font-size: 16.5px;
+            }
+
+            .btn-matrix {
+                font-size: 14.5px;
+            }
+
+            .saved-task-item {
+                font-size: 15px;
             }
 
             .bottom-nav {
@@ -423,31 +647,46 @@
             <p data-i18n="m3_intro_desc">Vence la procrastinación utilizando herramientas comprobadas para enfocar tu atención y priorizar tus tareas universitarias.</p>
         </section>
 
-        <!-- INTERACCIÓN 1: RELOJ POMODORO -->
+        <!-- INTERACCIÓN 1: RELOJ POMODORO PERSISTENTE Y PERSONALIZABLE -->
         <section class="interactive-card">
             <h3 data-i18n="m3_i1_title">1. Técnica Pomodoro</h3>
 
             <div class="pomodoro-modes">
-                <button class="btn-mode active" id="btn-focus" data-i18n="m3_btn_focus">Enfoque (25m)</button>
-                <button class="btn-mode" id="btn-break" data-i18n="m3_btn_break">Descanso (5m)</button>
+                <button class="btn-mode" id="btn-focus-15" data-mins="15" data-i18n="m3_pomo_preset_15">15m Rápido</button>
+                <button class="btn-mode active" id="btn-focus-25" data-mins="25" data-i18n="m3_pomo_preset_25">25m Clásico</button>
+                <button class="btn-mode" id="btn-focus-45" data-mins="45" data-i18n="m3_pomo_preset_45">45m Profundo</button>
+                <button class="btn-mode break-mode" id="btn-break" data-mins="5" data-i18n="m3_pomo_break_5">☕ Descanso 5m</button>
             </div>
 
             <div class="timer-circle" id="pomo-circle">
                 <span id="pomo-display">25:00</span>
             </div>
 
-            <button class="btn-action" id="btn-pomo-play" data-i18n="m3_btn_start">▶ Iniciar Sesión</button>
+            <div class="pomo-controls">
+                <button class="btn-action" id="btn-pomo-play" data-i18n="m3_btn_start">▶ Iniciar Sesión</button>
+                <button class="btn-reset-pomo" id="btn-pomo-reset" title="Reiniciar reloj">↺</button>
+            </div>
 
-            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;" data-i18n="m3_pomo_completed">Tus Pomodoros Completados:</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;" data-i18n="m3_pomo_completed">Tus Pomodoros Completados:</p>
             <div class="tomato-counter" id="tomato-container">
-                <span id="tomato-placeholder" style="color: #CBD5E1; font-size: 14px;" data-i18n="m3_pomo_empty">Inicia una sesión para ganar tomates</span>
+                <span id="tomato-placeholder" style="color: #94A3B8; font-size: 14px;" data-i18n="m3_pomo_empty">Inicia una sesión para ganar tomates</span>
+            </div>
+
+            <!-- ARTICULACIÓN DIRECTA DE PAUSAS ACTIVAS AL COMPLETAR POMODORO -->
+            <div class="active-break-box" id="active-break-box">
+                <h4 data-i18n="m3_post_pomo_title">🎉 ¡Ciclo completado! Elige tu pausa activa:</h4>
+                <p id="eye-break-status" data-i18n="m3_post_pomo_desc">Descansa tu vista 20 segundos o realiza una respiración breve antes de continuar.</p>
+                <div class="break-actions">
+                    <button class="btn-eye-break" id="btn-start-2020" data-i18n="m3_btn_eye_break">👁️ Pausa Visual (20s)</button>
+                    <a href="modulo5.html" class="btn-calm-link" data-i18n="m3_btn_calm_zone">🧘 Ir a Zona de Calma</a>
+                </div>
             </div>
         </section>
 
-        <!-- INTERACCIÓN 2: MATRIZ EISENHOWER -->
+        <!-- INTERACCIÓN 2: MATRIZ EISENHOWER + PLANEADOR PERSONAL -->
         <section class="interactive-card" style="border-top: 5px solid var(--rbuu-blue);">
             <h3 data-i18n="m3_i2_title">2. Clasificador Eisenhower</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="m3_eisen_desc">
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="m3_eisen_desc">
                 Toca a qué cuadrante pertenece la siguiente tarea:
             </p>
 
@@ -457,20 +696,37 @@
 
             <div class="matrix-grid">
                 <button class="btn-matrix btn-hacer" onclick="checkAnswer('hacer')" data-watermark="🔥">
-                    <span style="font-size: 20px;">🔥</span> <span data-i18n="m3_btn_do">HACER YA</span><br><span style="font-size: 10px; font-weight: normal;" data-i18n="m3_sub_do">(Urgente + Importante)</span>
+                    <span style="font-size: 20px;">🔥</span> <span data-i18n="m3_btn_do">HACER YA</span><br><span style="font-size: 11px; font-weight: normal;" data-i18n="m3_sub_do">(Urgente + Importante)</span>
                 </button>
                 <button class="btn-matrix btn-planificar" onclick="checkAnswer('planificar')" data-watermark="📅">
-                    <span style="font-size: 20px;">📅</span> <span data-i18n="m3_btn_plan">PLANIFICAR</span><br><span style="font-size: 10px; font-weight: normal;" data-i18n="m3_sub_plan">(No Urgente + Importante)</span>
+                    <span style="font-size: 20px;">📅</span> <span data-i18n="m3_btn_plan">PLANIFICAR</span><br><span style="font-size: 11px; font-weight: normal;" data-i18n="m3_sub_plan">(No Urgente + Importante)</span>
                 </button>
                 <button class="btn-matrix btn-delegar" onclick="checkAnswer('delegar')" data-watermark="🤝">
-                    <span style="font-size: 20px;">🤝</span> <span data-i18n="m3_btn_delegate">DELEGAR</span><br><span style="font-size: 10px; font-weight: normal;" data-i18n="m3_sub_delegate">(Urgente + No Importante)</span>
+                    <span style="font-size: 20px;">🤝</span> <span data-i18n="m3_btn_delegate">DELEGAR</span><br><span style="font-size: 11px; font-weight: normal;" data-i18n="m3_sub_delegate">(Urgente + No Importante)</span>
                 </button>
                 <button class="btn-matrix btn-eliminar" onclick="checkAnswer('eliminar')" data-watermark="🗑️">
-                    <span style="font-size: 20px;">🗑️</span> <span data-i18n="m3_btn_delete">ELIMINAR</span><br><span style="font-size: 10px; font-weight: normal;" data-i18n="m3_sub_delete">(No Urgente + No Importante)</span>
+                    <span style="font-size: 20px;">🗑️</span> <span data-i18n="m3_btn_delete">ELIMINAR</span><br><span style="font-size: 11px; font-weight: normal;" data-i18n="m3_sub_delete">(No Urgente + No Importante)</span>
                 </button>
             </div>
 
             <div class="matrix-feedback" id="matrix-feedback"></div>
+
+            <!-- PLANEADOR DIARIO PERSISTENTE -->
+            <div class="custom-planner">
+                <h4 data-i18n="m3_planner_title">📝 Tu Planeador Diario (Matriz Eisenhower)</h4>
+                <p data-i18n="m3_planner_desc">Organiza tus tareas reales del día. Se guardan automáticamente en tu dispositivo.</p>
+                <div class="planner-form">
+                    <input type="text" id="custom-task-input" class="planner-input" data-i18n-placeholder="m3_planner_placeholder" placeholder="Escribe una tarea académica o personal...">
+                    <select id="custom-task-quadrant" class="planner-select">
+                        <option value="hacer" data-i18n="m3_q1_opt">🔥 Hacer ya (Urgente e Importante)</option>
+                        <option value="planificar" data-i18n="m3_q2_opt">📅 Planificar (Importante, No Urgente)</option>
+                        <option value="delegar" data-i18n="m3_q3_opt">⚡ Delegar (Urgente, No Importante)</option>
+                        <option value="eliminar" data-i18n="m3_q4_opt">🗑️ Eliminar (Ni Urgente ni Importante)</option>
+                    </select>
+                    <button type="button" class="btn-add-task" id="btn-add-custom-task" data-i18n="m3_btn_add_task">+ Agregar</button>
+                </div>
+                <div class="saved-tasks-list" id="saved-tasks-list"></div>
+            </div>
         </section>
 
     </main>
@@ -478,123 +734,191 @@
     <nav class="bottom-nav">
         <a href="inicio.html" class="nav-item">
             <span class="icon-placeholder">🏠</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_inicio">Inicio</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_inicio">Inicio</span>
         </a>
         <a href="modulos.html" class="nav-item active">
             <span class="icon-placeholder">📚</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_modulos">Módulos</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_modulos">Módulos</span>
         </a>
         <a href="creditos.html" class="nav-item">
             <span class="icon-placeholder">ℹ️</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_creditos">Créditos</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_creditos">Créditos</span>
         </a>
     </nav>
 
     <!-- SCRIPTS -->
     <script src="traduccion.js"></script>
     <script>
-        function playDing() {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            oscillator.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
-            gainNode.gain.setValueAtTime(1, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
-            oscillator.start(audioCtx.currentTime);
-            oscillator.stop(audioCtx.currentTime + 1);
+        // Alerta sonora suave generada con Web Audio API
+        function playDing(freq = 880) {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + 0.15);
+                gainNode.gain.setValueAtTime(0.6, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.1);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 1.1);
+            } catch (e) {
+                console.warn("Audio no disponible hasta interacción:", e);
+            }
         }
 
-        // Función auxiliar para leer del diccionario de traduccion.js en las Alertas
         function getTranslation(key) {
-            const lang = localStorage.getItem('idioma') || 'es';
+            const lang = localStorage.getItem('NetU_Idioma') || 'es';
             if (typeof diccionario !== 'undefined' && diccionario[lang] && diccionario[lang][key]) {
                 return diccionario[lang][key];
             }
-            return key; // Si falla, muestra la llave
+            return key;
         }
 
-        // ================= LÓGICA POMODORO =================
-        let pomoInterval;
+        // ================= LÓGICA POMODORO CON PERSISTENCIA REAL =================
+        const STORAGE_POMO_KEY = 'netu_pomodoro_state_v1';
+        let pomoInterval = null;
+        let selectedMinutes = 25;
         let timeLeft = 25 * 60;
         let isRunning = false;
-        let currentMode = 'focus';
-        let tomatoes = 0;
+        let endTime = null;
+        let currentMode = 'focus'; // 'focus' | 'break'
+        let tomatoes = parseInt(localStorage.getItem('netu_tomatoes_count') || '0', 10);
 
         const pomoDisplay = document.getElementById('pomo-display');
         const pomoCircle = document.getElementById('pomo-circle');
         const btnPomoPlay = document.getElementById('btn-pomo-play');
-        const btnFocus = document.getElementById('btn-focus');
-        const btnBreak = document.getElementById('btn-break');
+        const btnPomoReset = document.getElementById('btn-pomo-reset');
+        const modeButtons = document.querySelectorAll('.btn-mode');
         const tomatoContainer = document.getElementById('tomato-container');
+        const activeBreakBox = document.getElementById('active-break-box');
+
+        function savePomoState() {
+            localStorage.setItem(STORAGE_POMO_KEY, JSON.stringify({
+                selectedMinutes,
+                timeLeft,
+                isRunning,
+                endTime,
+                currentMode
+            }));
+        }
 
         function updateDisplay() {
-            let minutes = Math.floor(timeLeft / 60);
-            let seconds = timeLeft % 60;
+            const safeTime = Math.max(0, timeLeft);
+            const minutes = Math.floor(safeTime / 60);
+            const seconds = safeTime % 60;
             pomoDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }
 
-        function setMode(mode) {
+        function highlightActiveButton() {
+            modeButtons.forEach(btn => {
+                btn.classList.remove('active');
+                const mins = parseInt(btn.getAttribute('data-mins'), 10);
+                if (currentMode === 'break' && btn.id === 'btn-break') {
+                    btn.classList.add('active');
+                } else if (currentMode === 'focus' && btn.id !== 'btn-break' && mins === selectedMinutes) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function handleTimerCompletion() {
             clearInterval(pomoInterval);
             isRunning = false;
+            endTime = null;
+            playDing(784);
+            pomoCircle.className = 'timer-circle';
+            btnPomoPlay.setAttribute('data-i18n', 'm3_btn_start');
+            if (typeof aplicarIdioma === "function") aplicarIdioma();
+
+            if (currentMode === 'focus') {
+                tomatoes++;
+                localStorage.setItem('netu_tomatoes_count', tomatoes.toString());
+                // Registrar progreso diario para metas
+                const todayKey = new Date().toISOString().slice(0, 10);
+                const dailyStats = JSON.parse(localStorage.getItem('netu_daily_stats') || '{}');
+                dailyStats[todayKey] = (dailyStats[todayKey] || 0) + 1;
+                localStorage.setItem('netu_daily_stats', JSON.stringify(dailyStats));
+
+                renderTomatoes();
+                activeBreakBox.classList.add('visible');
+                setMode('break', 5, false);
+            } else {
+                setMode('focus', selectedMinutes, false);
+            }
+            savePomoState();
+        }
+
+        function startTicker() {
+            clearInterval(pomoInterval);
+            pomoInterval = setInterval(() => {
+                if (!isRunning || !endTime) return;
+                const remaining = Math.ceil((endTime - Date.now()) / 1000);
+                if (remaining <= 0) {
+                    timeLeft = 0;
+                    updateDisplay();
+                    handleTimerCompletion();
+                } else {
+                    timeLeft = remaining;
+                    updateDisplay();
+                }
+            }, 500);
+        }
+
+        function setMode(mode, mins, hideBreakBox = true) {
+            clearInterval(pomoInterval);
+            isRunning = false;
+            endTime = null;
             currentMode = mode;
+            if (mode === 'focus') {
+                selectedMinutes = mins;
+            }
+            timeLeft = mins * 60;
+            if (hideBreakBox) {
+                activeBreakBox.classList.remove('visible');
+            }
             btnPomoPlay.setAttribute('data-i18n', 'm3_btn_start');
             if (typeof aplicarIdioma === "function") aplicarIdioma();
             pomoCircle.className = 'timer-circle';
-
-            if (mode === 'focus') {
-                timeLeft = 25 * 60;
-                btnFocus.classList.add('active');
-                btnBreak.classList.remove('active');
-            } else {
-                timeLeft = 5 * 60;
-                btnBreak.classList.add('active');
-                btnFocus.classList.remove('active');
-            }
+            highlightActiveButton();
             updateDisplay();
+            savePomoState();
         }
 
-        btnFocus.addEventListener('click', () => setMode('focus'));
-        btnBreak.addEventListener('click', () => setMode('break'));
+        modeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mins = parseInt(btn.getAttribute('data-mins'), 10);
+                const mode = btn.id === 'btn-break' ? 'break' : 'focus';
+                setMode(mode, mins, true);
+            });
+        });
+
+        btnPomoReset.addEventListener('click', () => {
+            const mins = currentMode === 'break' ? 5 : selectedMinutes;
+            setMode(currentMode, mins, true);
+        });
 
         btnPomoPlay.addEventListener('click', () => {
             if (isRunning) {
+                // Pausar guardando el tiempo exacto restante
+                timeLeft = Math.max(1, Math.ceil((endTime - Date.now()) / 1000));
                 clearInterval(pomoInterval);
                 isRunning = false;
+                endTime = null;
                 btnPomoPlay.setAttribute('data-i18n', 'm3_btn_resume');
                 if (typeof aplicarIdioma === "function") aplicarIdioma();
                 pomoCircle.classList.remove('running', 'break');
+                savePomoState();
             } else {
                 isRunning = true;
+                endTime = Date.now() + (timeLeft * 1000);
                 btnPomoPlay.setAttribute('data-i18n', 'm3_btn_pause');
                 if (typeof aplicarIdioma === "function") aplicarIdioma();
                 pomoCircle.classList.add(currentMode === 'focus' ? 'running' : 'break');
-
-                pomoInterval = setInterval(() => {
-                    timeLeft--;
-                    updateDisplay();
-
-                    if (timeLeft <= 0) {
-                        clearInterval(pomoInterval);
-                        isRunning = false;
-                        playDing();
-                        btnPomoPlay.setAttribute('data-i18n', 'm3_btn_start');
-                        if (typeof aplicarIdioma === "function") aplicarIdioma();
-                        pomoCircle.className = 'timer-circle';
-
-                        if (currentMode === 'focus') {
-                            tomatoes++;
-                            renderTomatoes();
-                            setTimeout(() => alert(getTranslation('m3_alert_break')), 500);
-                            setMode('break');
-                        } else {
-                            setTimeout(() => alert(getTranslation('m3_alert_focus')), 500);
-                            setMode('focus');
-                        }
-                    }
-                }, 1000);
+                savePomoState();
+                startTicker();
             }
         });
 
@@ -607,7 +931,96 @@
             }
         }
 
-        // ================= LÓGICA MATRIZ EISENHOWER =================
+        function restorePomoState() {
+            renderTomatoes();
+            const raw = localStorage.getItem(STORAGE_POMO_KEY);
+            if (!raw) {
+                updateDisplay();
+                return;
+            }
+            try {
+                const st = JSON.parse(raw);
+                selectedMinutes = st.selectedMinutes || 25;
+                currentMode = st.currentMode || 'focus';
+                highlightActiveButton();
+
+                if (st.isRunning && st.endTime) {
+                    const remaining = Math.ceil((st.endTime - Date.now()) / 1000);
+                    if (remaining <= 0) {
+                        timeLeft = 0;
+                        updateDisplay();
+                        handleTimerCompletion();
+                    } else {
+                        isRunning = true;
+                        endTime = st.endTime;
+                        timeLeft = remaining;
+                        updateDisplay();
+                        btnPomoPlay.setAttribute('data-i18n', 'm3_btn_pause');
+                        if (typeof aplicarIdioma === "function") aplicarIdioma();
+                        pomoCircle.classList.add(currentMode === 'focus' ? 'running' : 'break');
+                        startTicker();
+                    }
+                } else {
+                    timeLeft = st.timeLeft || (selectedMinutes * 60);
+                    updateDisplay();
+                }
+            } catch (e) {
+                updateDisplay();
+            }
+        }
+
+        // Sincronizar inmediatamente si el usuario vuelve de otra pestaña
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isRunning && endTime) {
+                const remaining = Math.ceil((endTime - Date.now()) / 1000);
+                if (remaining <= 0) {
+                    timeLeft = 0;
+                    updateDisplay();
+                    handleTimerCompletion();
+                } else {
+                    timeLeft = remaining;
+                    updateDisplay();
+                }
+            }
+        });
+
+        // ================= PAUSA VISUAL 20-20-20 INTEGRADA CON AUDIO =================
+        const btnStart2020 = document.getElementById('btn-start-2020');
+        const eyeBreakStatus = document.getElementById('eye-break-status');
+        let eyeInterval = null;
+
+        btnStart2020.addEventListener('click', () => {
+            clearInterval(eyeInterval);
+            let eyeSeconds = 20;
+            btnStart2020.disabled = true;
+            playDing(523);
+            const lang = localStorage.getItem('NetU_Idioma') || 'es';
+            eyeBreakStatus.textContent = lang === 'en'
+                ? `Look at an object 20 feet away... (${eyeSeconds}s left)`
+                : `Mira un objeto a 6 metros de distancia... (${eyeSeconds}s restantes)`;
+
+            eyeInterval = setInterval(() => {
+                eyeSeconds--;
+                const curLang = localStorage.getItem('NetU_Idioma') || 'es';
+                if (eyeSeconds > 0) {
+                    eyeBreakStatus.textContent = curLang === 'en'
+                        ? `Look at an object 20 feet away... (${eyeSeconds}s left)`
+                        : `Mira un objeto a 6 metros de distancia... (${eyeSeconds}s restantes)`;
+                } else {
+                    clearInterval(eyeInterval);
+                    playDing(880);
+                    eyeBreakStatus.textContent = curLang === 'en'
+                        ? "✅ Visual break completed! You can now look back at the screen."
+                        : "✅ ¡Descanso visual completado! Ya puedes volver a mirar la pantalla.";
+                    btnStart2020.disabled = false;
+                    btnStart2020.textContent = curLang === 'en'
+                        ? "👁️ Repeat Eye Break (20s)"
+                        : "👁️ Repetir Pausa Visual (20s)";
+                }
+            }, 1000);
+        });
+
+        // ================= LÓGICA MATRIZ EISENHOWER (JUEGO + PLANEADOR) =================
         const tasks = [
             { textKey: 'm3_task_1', correct: 'hacer', hintKey: 'm3_hint_1' },
             { textKey: 'm3_task_2', correct: 'planificar', hintKey: 'm3_hint_2' },
@@ -654,11 +1067,80 @@
             if (typeof aplicarIdioma === "function") aplicarIdioma();
         }
 
+        // Planeador diario personal con localStorage
+        const STORAGE_TASKS_KEY = 'netu_custom_eisenhower_tasks';
+        const customTaskInput = document.getElementById('custom-task-input');
+        const customTaskQuadrant = document.getElementById('custom-task-quadrant');
+        const btnAddCustomTask = document.getElementById('btn-add-custom-task');
+        const savedTasksList = document.getElementById('saved-tasks-list');
+
+        const quadrantMeta = {
+            hacer: { es: '🔥 Hacer Ya', en: '🔥 Do Now', color: '#EF4444' },
+            planificar: { es: '📅 Planificar', en: '📅 Schedule', color: '#2563EB' },
+            delegar: { es: '🤝 Delegar', en: '🤝 Delegate', color: '#EA580C' },
+            eliminar: { es: '🗑️ Eliminar', en: '🗑️ Eliminate', color: '#64748B' }
+        };
+
+        function getSavedTasks() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_TASKS_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderSavedTasks() {
+            const list = getSavedTasks();
+            const lang = localStorage.getItem('NetU_Idioma') || 'es';
+            savedTasksList.innerHTML = '';
+            list.forEach((item, index) => {
+                const meta = quadrantMeta[item.quadrant] || quadrantMeta.planificar;
+                const badgeText = lang === 'en' ? meta.en : meta.es;
+                const div = document.createElement('div');
+                div.className = `saved-task-item q-${item.quadrant}`;
+                div.innerHTML = `
+                            <span style="flex:1; color: var(--text-main); font-weight: 500;">${item.text}</span>
+                            <span class="task-badge" style="background-color: ${meta.color};">${badgeText}</span>
+                            <button type="button" class="btn-del-task" aria-label="Eliminar tarea" onclick="deleteCustomTask(${index})">✕</button>
+                        `;
+                savedTasksList.appendChild(div);
+            });
+        }
+
+        function deleteCustomTask(index) {
+            const list = getSavedTasks();
+            list.splice(index, 1);
+            localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(list));
+            renderSavedTasks();
+        }
+
+        btnAddCustomTask.addEventListener('click', () => {
+            const text = customTaskInput.value.trim();
+            if (!text) return;
+            const list = getSavedTasks();
+            list.push({ text, quadrant: customTaskQuadrant.value });
+            localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(list));
+            customTaskInput.value = '';
+            renderSavedTasks();
+        });
+
+        customTaskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') btnAddCustomTask.click();
+        });
+
         // Inicializar
         document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('ultimoModuloGuardado', 'modulo3.html');
-            updateDisplay();
+            restorePomoState();
             loadTask();
+            renderSavedTasks();
+
+            const btnLang = document.getElementById('btn-traduccion');
+            if (btnLang) {
+                btnLang.addEventListener('click', () => {
+                    setTimeout(renderSavedTasks, 50);
+                });
+            }
         });
     </script>
 </body>

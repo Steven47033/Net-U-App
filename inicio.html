@@ -4,58 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Net-U App - Inicio Color</title>
-    
+
     <link rel="icon" type="image/png" href="assets/images/LOGO_U.png">
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap');
-        /* ================= TÍTULOS ALINEADOS A LA IZQUIERDA CON POPPINS ================= */
-        .welcome-text p#intro-proposito {
-            font-size: 16px; /* Letra un poco más grande */
-            color: #0F172A; /* Negro/Gris muy oscuro para máxima legibilidad */
-            font-weight: 600; /* Letra más gruesa para que resalte (Semi-bold) */
-            line-height: 1.6;
-            margin: 0 0 15px 0;
-            max-width: 100%;
-        }
 
-        .titulo-principal {
-            font-size: 24px; /* Un poco más compacto para que el banner se vea elegante */
-            font-weight: 800;
-            color: #FFFFFF; /* Texto blanco para contrastar */
-            background: linear-gradient(135deg, var(--rbuu-blue) 0%, #3B82F6 100%); /* Fondo banner azul */
-            padding: 10px 22px; /* Espaciado interno para crear el banner */
-            border-radius: 12px; /* Bordes suaves */
-            display: inline-flex; /* Hace que el fondo abrace solo al texto, sin ir de lado a lado */
-            align-items: center;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25); /* Sombra para que resalte */
-            margin: 0 0 12px 0;
-            letter-spacing: -0.5px;
-        }
-
-        .welcome-text p#intro-proposito {
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin: 0 0 15px 0;
-            max-width: 100%;
-            font-weight: 400;
-        }
-
-        .titulo-secundario {
-            font-size: 26px; /* Saludo más grande */
-            color: var(--text-main);
-            font-weight: 700;
-            margin: 20px 0 5px 0;
-            letter-spacing: -0.5px;
-        }
-
-        .welcome-text p[data-i18n="txt_bienvenida"] {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin: 0;
-            font-weight: 500;
-        }
         /* ================= VARIABLES ================= */
         :root {
             --bg-app: #F8FAFC;
@@ -83,9 +37,47 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            align-items: center; /* Mantiene el contenido centrado en PC */
+            align-items: center;
         }
 
+        /* ================= TÍTULOS ================= */
+        .titulo-principal {
+            font-size: 24px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--rbuu-blue) 0%, #3B82F6 100%);
+            padding: 10px 22px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+            margin: 0 0 12px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-text p#intro-proposito {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+            max-width: 100%;
+            font-weight: 400;
+        }
+
+        .titulo-secundario {
+            font-size: 26px;
+            color: var(--text-main);
+            font-weight: 700;
+            margin: 10px 0 5px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-text p[data-i18n="txt_bienvenida"] {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 500;
+        }
 
         /* HEADER BLANCO CON SOMBRA */
         .top-header {
@@ -117,9 +109,9 @@
         /* CUERPO CON FONDO CLARO */
         .app-content {
             width: 100%;
-            max-width: 900px; /* En móvil será 100%, en PC no pasará de 900px para que los textos sean legibles */
+            max-width: 900px;
             min-height: 100vh;
-            padding: 80px 20px 90px 20px;
+            padding: 80px 20px 95px 20px;
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -134,6 +126,116 @@
         .welcome-text p {
             font-size: 14px;
             color: var(--text-muted);
+        }
+
+        /* ================= WIDGET DE METAS DIARIAS Y RACHAS ================= */
+        .daily-goals-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 5px solid var(--rbuu-blue);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .goals-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .goals-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .streak-badge {
+            background-color: #FFF7ED;
+            color: var(--rbuu-orange);
+            border: 1px solid #FFEDD5;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .goals-progress-wrap {
+            width: 100%;
+            background-color: #E2E8F0;
+            height: 10px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .goals-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rbuu-blue) 0%, var(--rbuu-green) 100%);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .goals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .goal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #F8FAFC;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            gap: 10px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+            .goal-item.completed {
+                background-color: #F0FDF4;
+                border-color: #BBF7D0;
+            }
+
+        .goal-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .goal-status {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--rbuu-blue);
+            white-space: nowrap;
+        }
+
+        .goal-item.completed .goal-status {
+            color: var(--rbuu-green);
+        }
+
+        .btn-check-goal {
+            background-color: var(--rbuu-green);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
         /* BOTONES */
@@ -176,12 +278,12 @@
         .shortcuts-grid {
             display: flex;
             gap: 16px;
-            perspective: 1000px; /* Activa la profundidad 3D */
+            perspective: 1000px;
         }
 
         .flip-card {
             flex: 1;
-            height: 120px;
+            height: 135px;
             cursor: pointer;
         }
 
@@ -199,7 +301,7 @@
         }
 
         .flip-card-front, .flip-card-back {
-            position: absolute; /* Evita que los textos se apilen */
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
@@ -207,7 +309,7 @@
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
             border-radius: 16px;
-            padding: 10px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -222,6 +324,17 @@
         .flip-card-back {
             transform: rotateY(180deg);
             background-color: #F1F5F9;
+            gap: 8px;
+        }
+
+        .btn-card-go {
+            background-color: var(--text-main);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 14px;
         }
 
         /* Bordes RBUU */
@@ -233,25 +346,70 @@
             border-top: 5px solid var(--rbuu-orange);
         }
 
-        /* TIP AMARILLO */
+        /* TIP AMARILLO DINÁMICO */
         .daily-tip {
             background-color: #FEFCE8;
             border-left: 5px solid var(--rbuu-yellow);
             border-radius: 12px;
             padding: 16px;
             box-shadow: var(--shadow-sm);
+            transition: opacity 0.25s ease;
         }
 
-            .daily-tip h3 {
-                font-size: 13px;
-                color: #854D0E;
-                margin-bottom: 5px;
+        .tip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .daily-tip h3 {
+            font-size: 13.5px;
+            color: #854D0E;
+            margin: 0;
+        }
+
+        .tip-tag-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tip-module-badge {
+            background-color: #FEF08A;
+            color: #854D0E;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 12px;
+        }
+
+        .btn-next-tip {
+            background-color: #FDE047;
+            color: #713F12;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+            .btn-next-tip:hover {
+                transform: rotate(90deg);
             }
 
-            .daily-tip p {
-                font-size: 13px;
-                color: #A16207;
-            }
+        .daily-tip p {
+            font-size: 13.5px;
+            color: #A16207;
+            line-height: 1.5;
+        }
 
         /* NAVEGACIÓN INFERIOR BLANCA */
         .bottom-nav {
@@ -273,8 +431,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 33%; /* Ajuste base para celular */
-            font-size: 10px;
+            width: 33%;
+            font-size: 11px;
             font-weight: 600;
         }
 
@@ -300,31 +458,13 @@
             gap: 10px;
         }
 
-        .btn-profile {
-            text-decoration: none;
-            background-color: #F1F5F9;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 16px;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.2s;
-        }
-
-            .btn-profile:active {
-                transform: scale(0.9);
-            }
-
-        /* 2. MEDIA QUERIES (La magia que transforma la app en Tablets y PC) */
+        /* MEDIA QUERIES ESCRITORIO */
         @media (min-width: 992px) {
-            /* Patrón universitario colorido (Libro, Lápiz, Pomodoro, Monitor) */
             body {
                 background-color: #F1F5F9;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
                 background-position: center;
+                font-size: 16.5px;
             }
 
             .app-content {
@@ -333,6 +473,22 @@
                 box-shadow: 0 0 40px rgba(0,0,0,0.06);
                 border-left: 1px solid #E2E8F0;
                 border-right: 1px solid #E2E8F0;
+            }
+
+            .goals-title {
+                font-size: 18px;
+            }
+
+            .goal-info {
+                font-size: 15.5px;
+            }
+
+            .daily-tip h3 {
+                font-size: 16px;
+            }
+
+            .daily-tip p {
+                font-size: 15.5px;
             }
 
             .bottom-nav {
@@ -346,7 +502,7 @@
             }
 
                 .nav-item .icon-placeholder {
-                    font-size: 24px !important; /* Tamaño intermedio y equilibrado */
+                    font-size: 24px !important;
                 }
 
             .action-buttons {
@@ -360,7 +516,7 @@
             }
 
             .flip-card {
-                height: 150px;
+                height: 155px;
             }
         }
     </style>
@@ -382,11 +538,8 @@
 
     <main class="app-content">
         <!-- Contenedor de Bienvenida Descartable -->
-        <div id="caja-bienvenida" style="background-color: #e0f2fe; padding: 24px; border-radius: 16px; margin-bottom: 30px; text-align: center; position: relative; transition: opacity 0.4s ease, transform 0.4s ease;">
-
-            <!-- Botón X para cerrar -->
+        <div id="caja-bienvenida" style="background-color: #e0f2fe; padding: 24px; border-radius: 16px; margin-bottom: 10px; text-align: center; position: relative; transition: opacity 0.4s ease, transform 0.4s ease;">
             <button onclick="cerrarBienvenida()" style="position: absolute; top: 12px; right: 16px; background: transparent; border: none; font-size: 26px; color: #0284c7; cursor: pointer; line-height: 1; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">&times;</button>
-
             <h1 data-i18n="inicio_bienvenida_tit" style="color: #0369a1; font-size: 26px; font-weight: bold; margin: 0 0 15px 0;"></h1>
             <p data-i18n="inicio_bienvenida_desc" style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0; padding: 0 10px;"></p>
         </div>
@@ -394,9 +547,51 @@
         <div class="hero-banner" style="width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; background: none; padding: 0;">
             <img src="assets/images/BannerInicioNetU.jpg" data-i18n="img_banner" alt="Banner Net-U" style="width: 100%; height: auto; display: block; object-fit: cover;">
         </div>
+
         <section class="welcome-text">
             <h2 data-i18n="txt_hola" class="titulo-secundario" id="saludo-estudiante">¡Hola, estudiante! 👋</h2>
             <p data-i18n="txt_bienvenida">Encuentra tu balance entre estudio, salud y bienestar.</p>
+        </section>
+
+        <!-- SISTEMA DE METAS DIARIAS Y RACHAS (MEJORA FASE 4 -> FASE 5) -->
+        <section class="daily-goals-card" aria-label="Metas diarias">
+            <div class="goals-header">
+                <h3 class="goals-title" data-i18n="inicio_goals_title">🎯 Tus Metas Diarias de Bienestar</h3>
+                <span class="streak-badge" id="streak-badge">🔥 Racha: 1 día</span>
+            </div>
+
+            <div class="goals-progress-wrap">
+                <div class="goals-progress-bar" id="goals-progress-bar"></div>
+            </div>
+
+            <div class="goals-list">
+                <!-- Meta 1: Pomodoros -->
+                <div class="goal-item" id="goal-pomo-item">
+                    <div class="goal-info">
+                        <span>🍅</span>
+                        <span data-i18n="inicio_goal_pomo">Completar al menos 2 sesiones Pomodoro hoy</span>
+                    </div>
+                    <span class="goal-status" id="goal-pomo-status">0 / 2</span>
+                </div>
+
+                <!-- Meta 2: Planeación Eisenhower -->
+                <div class="goal-item" id="goal-tasks-item">
+                    <div class="goal-info">
+                        <span>📝</span>
+                        <span data-i18n="inicio_goal_tasks">Organizar al menos 1 tarea en tu Planeador</span>
+                    </div>
+                    <span class="goal-status" id="goal-tasks-status">0 / 1</span>
+                </div>
+
+                <!-- Meta 3: Pausa Visual -->
+                <div class="goal-item" id="goal-eye-item">
+                    <div class="goal-info">
+                        <span>👁️</span>
+                        <span data-i18n="inicio_goal_eye">Realizar tu pausa visual 20-20-20 del día</span>
+                    </div>
+                    <button type="button" class="btn-check-goal" id="btn-mark-eye" data-i18n="inicio_btn_mark_eye">✓ Marcar</button>
+                </div>
+            </div>
         </section>
 
         <div class="action-buttons">
@@ -411,18 +606,16 @@
         </div>
 
         <div class="shortcuts-grid">
-
             <!-- Atajo 1: Pausa Activa -->
             <div class="flip-card" id="card-timer">
                 <div class="flip-card-inner">
-                    <!-- Frente -->
                     <div class="flip-card-front card-green">
                         <span style="font-size: 28px; margin-bottom: 8px;">⏱️</span>
                         <p style="font-size: 13px; font-weight: 600;" data-i18n="card_pausa_tit">Pausa<br>Activa</p>
                     </div>
-                    <!-- Dorso -->
                     <div class="flip-card-back card-green">
-                        <p style="font-size: 11px; font-weight: 500; color: #475569; line-height: 1.4;" data-i18n="card_pausa_desc">Rutina de 5 min para estirar y relajar tu cuerpo.</p>
+                        <p style="font-size: 11px; font-weight: 500; color: #475569; line-height: 1.35;" data-i18n="card_pausa_desc">Rutina de 5 min para estirar y relajar tu cuerpo.</p>
+                        <a href="modulo1.html" class="btn-card-go" data-i18n="inicio_go_m1" onclick="event.stopPropagation()">Ir al Módulo 1 →</a>
                     </div>
                 </div>
             </div>
@@ -430,88 +623,255 @@
             <!-- Atajo 2: Pomodoro -->
             <div class="flip-card" id="card-pomodoro">
                 <div class="flip-card-inner">
-                    <!-- Frente -->
                     <div class="flip-card-front card-orange">
                         <span style="font-size: 28px; margin-bottom: 8px;">🍅</span>
                         <p style="font-size: 13px; font-weight: 600;" data-i18n="card_pomo_tit">Reloj<br>Pomodoro</p>
                     </div>
-                    <!-- Dorso -->
                     <div class="flip-card-back card-orange">
-                        <p style="font-size: 11px; font-weight: 500; color: #475569; line-height: 1.4;" data-i18n="card_pomo_desc">Técnica: 25 min de enfoque x 5 min de descanso.</p>
+                        <p style="font-size: 11px; font-weight: 500; color: #475569; line-height: 1.35;" data-i18n="card_pomo_desc">Técnica: 25 min de enfoque x 5 min de descanso.</p>
+                        <a href="modulo3.html" class="btn-card-go" data-i18n="inicio_go_m3" onclick="event.stopPropagation()">Ir al Módulo 3 →</a>
                     </div>
                 </div>
             </div>
-
         </div>
 
-        <section class="daily-tip">
-            <h3 data-i18n="tip_titulo">💡 TIP DEL DÍA</h3>
-            <p data-i18n="tip_desc">"Aplica la regla 20-20-20 hoy para cuidar tus ojos. Mira a 20 pies cada 20 minutos."</p>
+        <!-- TIP DEL DÍA ALEATORIO (CONECTADO CON LOS 5 MÓDULOS) -->
+        <section class="daily-tip" id="daily-tip-box">
+            <div class="tip-header">
+                <h3 data-i18n="tip_titulo">💡 TIP DEL DÍA</h3>
+                <div class="tip-tag-wrap">
+                    <span class="tip-module-badge" id="tip-module-badge">Módulo 1</span>
+                    <button type="button" class="btn-next-tip" id="btn-next-tip" title="Ver otro tip universitario">↻</button>
+                </div>
+            </div>
+            <p id="daily-tip-text">"Aplica la regla 20-20-20 hoy para cuidar tus ojos. Mira a 20 pies cada 20 minutos."</p>
         </section>
     </main>
 
     <nav class="bottom-nav">
-        <!-- Cambiamos <button> por <a> para eliminar los bordes por defecto -->
-        <a href="index.html" class="nav-item active">
+        <a href="inicio.html" class="nav-item active">
             <span class="icon-placeholder">🏠</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_inicio">Inicio</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_inicio">Inicio</span>
         </a>
         <a href="modulos.html" class="nav-item">
             <span class="icon-placeholder">📚</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_modulos">Módulos</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_modulos">Módulos</span>
         </a>
         <a href="creditos.html" class="nav-item">
             <span class="icon-placeholder">ℹ️</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_creditos">Créditos</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_creditos">Créditos</span>
         </a>
     </nav>
 
+    <script src="traduccion.js"></script>
     <script>
+        // ================= BANCO DE TIPS UNIVERSITARIOS ALEATORIOS =================
+        const universityTips = [
+            {
+                modEs: "Módulo 1 · Salud Visual",
+                modEn: "Module 1 · Visual Health",
+                es: "«Aplica la regla 20-20-20 hoy: cada 20 minutos frente al computador, mira un punto a 6 metros durante 20 segundos para evitar fatiga ocular.»",
+                en: "«Apply the 20-20-20 rule today: every 20 minutes at the computer, look at an object 20 feet away for 20 seconds to prevent eye strain.»"
+            },
+            {
+                modEs: "Módulo 1 · Higiene del Sueño",
+                modEn: "Module 1 · Sleep Hygiene",
+                es: "«Activa el filtro de luz cálida en tu portátil y celular después de las 7:00 p. m.; así proteges tu melatonina y descansas mejor antes de un parcial.»",
+                en: "«Enable the warm light filter on your laptop and phone after 7:00 PM to protect your melatonin and sleep better before an exam.»"
+            },
+            {
+                modEs: "Módulo 2 · Ergonomía",
+                modEn: "Module 2 · Ergonomics",
+                es: "«Ajusta la parte superior de tu pantalla a la altura de tus ojos y apoya ambos pies en el suelo; tu espalda y cuello te lo agradecerán al estudiar.»",
+                en: "«Align the top of your screen with your eye level and keep both feet flat on the floor; your back and neck will thank you while studying.»"
+            },
+            {
+                modEs: "Módulo 2 · Pausas Activas",
+                modEn: "Module 2 · Active Breaks",
+                es: "«Levántate de la silla al menos 3 minutos por cada hora de lectura para estirar hombros y muñecas; mejora tu circulación y concentración.»",
+                en: "«Stand up for at least 3 minutes every hour of reading to stretch your shoulders and wrists; it boosts circulation and focus.»"
+            },
+            {
+                modEs: "Módulo 3 · Técnica Pomodoro",
+                modEn: "Module 3 · Pomodoro Technique",
+                es: "«¿Un trabajo largo te abruma? Divídelo en bloques Pomodoro de 25 minutos sin distracciones y celebra cada tomate completado.»",
+                en: "«Overwhelmed by a long assignment? Break it into distraction-free 25-minute Pomodoro blocks and celebrate each completed tomato.»"
+            },
+            {
+                modEs: "Módulo 3 · Matriz Eisenhower",
+                modEn: "Module 3 · Eisenhower Matrix",
+                es: "«No confundas lo urgente con lo importante: adelanta tus entregas de la semana en el cuadrante 'Planificar' antes de que se vuelvan crisis.»",
+                en: "«Don't confuse urgent with important: get ahead on weekly assignments in the 'Schedule' quadrant before they turn into crises.»"
+            },
+            {
+                modEs: "Módulo 4 · Ciberseguridad",
+                modEn: "Module 4 · Cybersecurity",
+                es: "«Antes de iniciar sesión en tu campus virtual desde un enlace de correo, verifica siempre el dominio oficial del remitente para evitar Phishing.»",
+                en: "«Before logging into your virtual campus from an email link, always verify the sender's official domain to avoid Phishing attacks.»"
+            },
+            {
+                modEs: "Módulo 4 · Higiene Digital",
+                modEn: "Module 4 · Digital Hygiene",
+                es: "«Activa la verificación en dos pasos (2FA) en tu correo institucional y evita guardar contraseñas en computadores compartidos de la universidad.»",
+                en: "«Enable two-factor authentication (2FA) on your student email and avoid saving passwords on shared university computers.»"
+            },
+            {
+                modEs: "Módulo 5 · Salud Mental",
+                modEn: "Module 5 · Mental Health",
+                es: "«Si sientes bloqueo mental antes de exponer o entregar un proyecto, dedica 1 minuto a la respiración guiada en la Zona de Calma.»",
+                en: "«If you feel mental block before presenting or submitting a project, spend 1 minute with guided breathing in the Calm Zone.»"
+            },
+            {
+                modEs: "Bienestar Integral",
+                modEn: "Holistic Well-being",
+                es: "«Mantén una botella de agua en tu escritorio mientras estudias; una hidratación constante reduce el cansancio mental y mejora la memoria.»",
+                en: "«Keep a water bottle on your desk while studying; steady hydration reduces mental fatigue and improves memory.»"
+            }
+        ];
+
+        let currentTipIndex = 0;
+
+        function renderTip(index) {
+            const lang = localStorage.getItem('NetU_Idioma') || 'es';
+            const tip = universityTips[index];
+            const textEl = document.getElementById('daily-tip-text');
+            const badgeEl = document.getElementById('tip-module-badge');
+            if (!tip || !textEl || !badgeEl) return;
+
+            badgeEl.textContent = lang === 'en' ? tip.modEn : tip.modEs;
+            textEl.textContent = lang === 'en' ? tip.en : tip.es;
+        }
+
+        function pickRandomTip() {
+            const lastIndex = parseInt(localStorage.getItem('netu_last_tip_index') || '-1', 10);
+            let nextIndex = Math.floor(Math.random() * universityTips.length);
+            if (universityTips.length > 1 && nextIndex === lastIndex) {
+                nextIndex = (nextIndex + 1) % universityTips.length;
+            }
+            currentTipIndex = nextIndex;
+            localStorage.setItem('netu_last_tip_index', currentTipIndex.toString());
+            renderTip(currentTipIndex);
+        }
+
+        // ================= METAS DIARIAS Y RACHAS =================
+        function getTodayISO() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function updateStreakAndGoals() {
+            const today = getTodayISO();
+            const lang = localStorage.getItem('NetU_Idioma') || 'es';
+
+            const streakData = JSON.parse(localStorage.getItem('netu_streak_data') || '{"count":1,"lastDate":""}');
+            if (streakData.lastDate !== today) {
+                const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+                if (streakData.lastDate === yesterday) {
+                    streakData.count += 1;
+                } else if (streakData.lastDate !== '') {
+                    streakData.count = 1;
+                }
+                streakData.lastDate = today;
+                localStorage.setItem('netu_streak_data', JSON.stringify(streakData));
+            }
+            const streakBadge = document.getElementById('streak-badge');
+            if (streakBadge) {
+                if (lang === 'en') {
+                    streakBadge.textContent = `🔥 Streak: ${streakData.count} ${streakData.count === 1 ? 'day' : 'days'}`;
+                } else {
+                    streakBadge.textContent = `🔥 Racha: ${streakData.count} ${streakData.count === 1 ? 'día' : 'días'}`;
+                }
+            }
+
+            const dailyStats = JSON.parse(localStorage.getItem('netu_daily_stats') || '{}');
+            const pomosToday = dailyStats[today] || 0;
+            const pomoDone = pomosToday >= 2;
+            const achievedTxt = (typeof diccionario !== 'undefined' && diccionario[lang]) ? diccionario[lang]['inicio_goal_achieved'] : '✅ ¡Logrado!';
+            document.getElementById('goal-pomo-status').textContent = pomoDone ? achievedTxt : `${pomosToday} / 2`;
+            if (pomoDone) document.getElementById('goal-pomo-item').classList.add('completed');
+
+            const savedTasks = JSON.parse(localStorage.getItem('netu_custom_eisenhower_tasks') || '[]');
+            const tasksDone = savedTasks.length >= 1;
+            document.getElementById('goal-tasks-status').textContent = tasksDone ? achievedTxt : `${savedTasks.length} / 1`;
+            if (tasksDone) document.getElementById('goal-tasks-item').classList.add('completed');
+
+            const eyeDoneToday = localStorage.getItem('netu_eye_goal_date') === today;
+            const btnEye = document.getElementById('btn-mark-eye');
+            if (eyeDoneToday) {
+                document.getElementById('goal-eye-item').classList.add('completed');
+                btnEye.textContent = (typeof diccionario !== 'undefined' && diccionario[lang]) ? diccionario[lang]['inicio_btn_eye_done'] : '✅ Completada';
+                btnEye.disabled = true;
+                btnEye.style.backgroundColor = 'transparent';
+                btnEye.style.color = '#16A34A';
+            }
+
+            const completedCount = (pomoDone ? 1 : 0) + (tasksDone ? 1 : 0) + (eyeDoneToday ? 1 : 0);
+            const pct = Math.round((completedCount / 3) * 100);
+            document.getElementById('goals-progress-bar').style.width = `${pct}%`;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            // Flip cards
             const cards = document.querySelectorAll('.flip-card');
             cards.forEach(card => {
                 card.addEventListener('click', () => {
                     card.classList.toggle('is-flipped');
                 });
             });
-        });
-    </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón continuar rutina
             const btnContinuar = document.getElementById('btn-continuar');
             if (btnContinuar) {
                 btnContinuar.addEventListener('click', (e) => {
                     e.preventDefault();
                     const ultimoModulo = localStorage.getItem('ultimoModuloGuardado');
-                    if (ultimoModulo) {
-                        window.location.href = ultimoModulo;
-                    } else {
-                        window.location.href = 'modulos.html';
-                    }
+                    window.location.href = ultimoModulo || 'modulos.html';
                 });
             }
-        });
-    </script>
-    <script src="traduccion.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Asumiendo que guardaste el avatar como 'avatarSeleccionado' en tu perfil.html
-            // Si usaste otro nombre en localStorage, cámbialo aquí.
-            const avatarGuardado = localStorage.getItem('avatarSeleccionado') || '👤';
-            const avatarElemento = document.getElementById('avatar-inicio');
-            if (avatarElemento) {
-                avatarElemento.textContent = avatarGuardado;
+
+            // Botón marcar pausa visual
+            const btnEye = document.getElementById('btn-mark-eye');
+            if (btnEye) {
+                btnEye.addEventListener('click', () => {
+                    localStorage.setItem('netu_eye_goal_date', getTodayISO());
+                    updateStreakAndGoals();
+                });
             }
+
+            // Inicializar tip aleatorio al cargar/reiniciar y botón de rotación
+            pickRandomTip();
+
+            const btnNextTip = document.getElementById('btn-next-tip');
+            if (btnNextTip) {
+                btnNextTip.addEventListener('click', () => {
+                    const tipBox = document.getElementById('daily-tip-box');
+                    tipBox.style.opacity = '0.4';
+                    setTimeout(() => {
+                        pickRandomTip();
+                        tipBox.style.opacity = '1';
+                    }, 150);
+                });
+            }
+
+            // Actualizar idioma de los textos dinámicos si el usuario pulsa ES / EN
+            const btnLang = document.getElementById('btn-traduccion');
+            if (btnLang) {
+                btnLang.addEventListener('click', () => {
+                    setTimeout(() => {
+                        renderTip(currentTipIndex);
+                        updateStreakAndGoals();
+                    }, 50);
+                });
+            }
+
+            // Inicializar metas y racha
+            updateStreakAndGoals();
         });
-        // Función para animar y cerrar la caja solo durante esta vista
+
         function cerrarBienvenida() {
             const caja = document.getElementById('caja-bienvenida');
             if (caja) {
-                // 1. Hace que se desvanezca suavemente
                 caja.style.opacity = '0';
                 caja.style.transform = 'scale(0.95)';
-
-                // 2. Espera a que termine la animación para quitarlo del espacio y subir el banner
                 setTimeout(() => {
                     caja.style.display = 'none';
                 }, 400);

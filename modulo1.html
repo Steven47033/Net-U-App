@@ -91,7 +91,7 @@
             width: 100%;
             max-width: 900px;
             min-height: 100vh;
-            padding: 80px 20px 90px 20px;
+            padding: 80px 20px 95px 20px;
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -99,13 +99,13 @@
         }
 
         .module-intro h2 {
-            font-size: 18px;
+            font-size: 19px;
             color: var(--rbuu-blue);
             margin-bottom: 8px;
         }
 
         .module-intro p {
-            font-size: 14px;
+            font-size: 14.5px;
             color: var(--text-muted);
             line-height: 1.5;
         }
@@ -120,21 +120,57 @@
         }
 
             .interactive-card h3 {
-                font-size: 15px;
+                font-size: 16px;
                 color: var(--text-main);
                 margin-bottom: 16px;
             }
 
+        /* --- INFOGRAFÍA COMPACTA 20-20-20 --- */
+        .infographic-2020 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-pill {
+            background-color: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            border-radius: 12px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+            .info-pill .pill-icon {
+                font-size: 22px;
+            }
+
+            .info-pill .pill-value {
+                font-size: 16px;
+                font-weight: 800;
+                color: var(--rbuu-blue);
+            }
+
+            .info-pill .pill-label {
+                font-size: 11.5px;
+                color: var(--text-muted);
+                font-weight: 600;
+                line-height: 1.25;
+            }
+
         /* --- INTERACCIÓN 1: TEMPORIZADOR --- */
         .timer-circle {
-            width: 120px;
-            height: 120px;
+            width: 126px;
+            height: 126px;
             border-radius: 50%;
             border: 6px solid #E2E8F0;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 36px;
+            font-size: 38px;
             font-weight: 800;
             color: var(--text-main);
             margin: 0 auto 16px;
@@ -144,6 +180,7 @@
             .timer-circle.active {
                 border-color: var(--rbuu-orange);
                 color: var(--rbuu-orange);
+                box-shadow: 0 0 0 8px rgba(234, 88, 12, 0.12);
             }
 
             .timer-circle.success {
@@ -151,6 +188,14 @@
                 color: var(--rbuu-green);
                 background-color: #DCFCE7;
             }
+
+        .timer-controls-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
         .btn-action {
             background-color: var(--rbuu-blue);
@@ -169,11 +214,22 @@
                 cursor: not-allowed;
             }
 
+        .btn-sound-toggle {
+            background-color: #F1F5F9;
+            color: var(--text-main);
+            border: 1px solid #CBD5E1;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .timer-msg {
-            font-size: 13px;
+            font-size: 13.5px;
             color: var(--text-muted);
             margin-top: 12px;
-            height: 40px;
+            min-height: 36px;
         }
 
         /* --- INTERACCIÓN 2: VECTORES RESPONSIVOS --- */
@@ -181,7 +237,7 @@
             background-color: #F8FAFC;
             border: 6px solid #1E293B;
             border-radius: 16px;
-            padding: 30px 20px;
+            padding: 26px 20px;
             height: auto;
             min-height: 180px;
             margin-bottom: 16px;
@@ -210,7 +266,6 @@
             transition: fill 0.4s ease-in-out;
         }
 
-        /* Forzamos el color amarillo exclusivamente en las pantallas al activar el filtro */
         #mock-screen.warm {
             background-color: #F8FAFC !important;
         }
@@ -275,13 +330,13 @@
             }
 
         .filter-msg {
-            font-size: 13px;
+            font-size: 13.5px;
             color: var(--text-muted);
             line-height: 1.5;
             text-align: left;
             background: #F1F5F9;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 14px;
+            border-radius: 10px;
         }
 
         /* ================= NAVEGACIÓN INFERIOR ================= */
@@ -305,7 +360,7 @@
             flex-direction: column;
             align-items: center;
             width: 33%;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
         }
 
@@ -331,6 +386,7 @@
                 background-color: #F1F5F9;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
                 background-position: center;
+                font-size: 16px;
             }
 
             .app-content {
@@ -339,6 +395,34 @@
                 box-shadow: 0 0 40px rgba(0,0,0,0.06);
                 border-left: 1px solid #E2E8F0;
                 border-right: 1px solid #E2E8F0;
+            }
+
+            .module-intro h2 {
+                font-size: 22px;
+            }
+
+            .module-intro p {
+                font-size: 16px;
+            }
+
+            .interactive-card h3 {
+                font-size: 18px;
+            }
+
+            .info-pill .pill-value {
+                font-size: 18px;
+            }
+
+            .info-pill .pill-label {
+                font-size: 13.5px;
+            }
+
+            .timer-msg {
+                font-size: 15.5px;
+            }
+
+            .filter-msg {
+                font-size: 15.5px;
             }
 
             .bottom-nav {
@@ -374,18 +458,38 @@
             <p data-i18n="m1_intro_desc">Aprende a proteger tus ojos de la fatiga visual y a configurar tu entorno digital para un mejor descanso físico y mental.</p>
         </section>
 
-        <!-- INTERACCIÓN 1: REGLA 20-20-20 -->
+        <!-- INTERACCIÓN 1: REGLA 20-20-20 CON INFOGRAFÍA Y ALERTAS SONORAS -->
         <section class="interactive-card">
             <h3 data-i18n="m1_i1_title">1. La Regla 20-20-20</h3>
 
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;" data-i18n="m1_i1_desc">
-                Para prevenir la fatiga visual, cada <strong>20 minutos</strong> frente a la pantalla, aparta la mirada hacia un objeto que esté a <strong>20 pies (6 metros)</strong> de distancia, durante al menos <strong>20 segundos</strong>.
-            </p>
+            <!-- Síntesis infográfica visual de 3 pasos -->
+            <div class="infographic-2020">
+                <div class="info-pill">
+                    <span class="pill-icon">💻</span>
+                    <span class="pill-value" data-i18n="m1_pill1_val">20 min</span>
+                    <span class="pill-label" data-i18n="m1_pill1_lbl">Frente a la pantalla</span>
+                </div>
+                <div class="info-pill">
+                    <span class="pill-icon">🔭</span>
+                    <span class="pill-value" data-i18n="m1_pill2_val">20 pies (6m)</span>
+                    <span class="pill-label" data-i18n="m1_pill2_lbl">Mira un punto lejano</span>
+                </div>
+                <div class="info-pill">
+                    <span class="pill-icon">⏱️</span>
+                    <span class="pill-value" data-i18n="m1_pill3_val">20 seg</span>
+                    <span class="pill-label" data-i18n="m1_pill3_lbl">Descanso con aviso sonoro</span>
+                </div>
+            </div>
 
             <div class="timer-circle" id="timer-circle">
                 <span id="timer-display">20</span>
             </div>
-            <button class="btn-action" id="btn-timer" data-i18n="m1_btn_timer_start">Iniciar descanso (20s)</button>
+
+            <div class="timer-controls-row">
+                <button class="btn-action" id="btn-timer" data-i18n="m1_btn_timer_start">Iniciar descanso (20s)</button>
+                <button type="button" class="btn-sound-toggle" id="btn-sound-toggle" data-i18n="m1_sound_on">🔔 Aviso Sonoro: ON</button>
+            </div>
+
             <p class="timer-msg" id="timer-msg" data-i18n="m1_timer_msg_init">Toca el botón para iniciar tu pausa visual.</p>
         </section>
 
@@ -408,12 +512,12 @@
                     </svg>
                 </div>
 
-                <p data-i18n="m1_sim_title" style="margin-top: 12px; font-weight: 700; font-size: 14px;">Simulación de Pantallas</p>
-                <p style="font-weight: normal; margin-top: 4px;" data-i18n="m1_sim_desc">Así se ven tus dispositivos al leer o navegar en redes.</p>
+                <p data-i18n="m1_sim_title" style="margin-top: 12px; font-weight: 700; font-size: 14.5px;">Simulación de Pantallas</p>
+                <p style="font-weight: normal; margin-top: 4px; font-size: 13.5px;" data-i18n="m1_sim_desc">Así se ven tus dispositivos al leer o navegar en redes.</p>
             </div>
 
             <div class="switch-container">
-                <span style="font-size: 13px; font-weight: 600;" data-i18n="m1_filter_label">Filtro de Descanso:</span>
+                <span style="font-size: 14px; font-weight: 600;" data-i18n="m1_filter_label">Filtro de Descanso:</span>
                 <label class="switch">
                     <input type="checkbox" id="filter-switch">
                     <span class="slider"></span>
@@ -430,33 +534,45 @@
     <nav class="bottom-nav">
         <a href="inicio.html" class="nav-item">
             <span class="icon-placeholder">🏠</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_inicio">Inicio</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_inicio">Inicio</span>
         </a>
         <a href="modulos.html" class="nav-item active">
             <span class="icon-placeholder">📚</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_modulos">Módulos</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_modulos">Módulos</span>
         </a>
         <a href="creditos.html" class="nav-item">
             <span class="icon-placeholder">ℹ️</span>
-            <span style="font-size: 10px; font-weight: 600; margin-top: 4px;" data-i18n="nav_creditos">Créditos</span>
+            <span style="font-size: 11px; font-weight: 600; margin-top: 4px;" data-i18n="nav_creditos">Créditos</span>
         </a>
     </nav>
 
     <!-- SCRIPTS -->
     <script src="traduccion.js"></script>
     <script>
-        function playDing() {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            oscillator.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
-            gainNode.gain.setValueAtTime(1, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
-            oscillator.start(audioCtx.currentTime);
-            oscillator.stop(audioCtx.currentTime + 1);
+        let soundEnabled = true;
+
+        function playTone(freq = 880, duration = 0.8) {
+            if (!soundEnabled) return;
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.65, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio no disponible:", e);
+            }
+        }
+
+        function playCompleteChime() {
+            playTone(784, 0.45);
+            setTimeout(() => playTone(1046.5, 0.85), 220);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -464,13 +580,24 @@
 
             let timerInterval;
             const btnTimer = document.getElementById('btn-timer');
+            const btnSoundToggle = document.getElementById('btn-sound-toggle');
             const timerDisplay = document.getElementById('timer-display');
             const timerCircle = document.getElementById('timer-circle');
             const timerMsg = document.getElementById('timer-msg');
 
+            btnSoundToggle.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                btnSoundToggle.setAttribute('data-i18n', soundEnabled ? 'm1_sound_on' : 'm1_sound_off');
+                if (typeof aplicarIdioma === "function") aplicarIdioma();
+                if (soundEnabled) playTone(523.25, 0.3);
+            });
+
             btnTimer.addEventListener('click', () => {
                 clearInterval(timerInterval);
                 let timeLeft = 20;
+
+                // Tono suave de inicio para avisar que ya puedes apartar la mirada
+                playTone(523.25, 0.4);
 
                 timerCircle.className = 'timer-circle active';
                 btnTimer.disabled = true;
@@ -492,7 +619,8 @@
                         timerMsg.setAttribute('data-i18n', 'm1_timer_msg_success');
                         if (typeof aplicarIdioma === "function") aplicarIdioma();
 
-                        playDing();
+                        // Doble campana armónica al finalizar los 20s
+                        playCompleteChime();
                     }
                 }, 1000);
             });

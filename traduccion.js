@@ -21,6 +21,15 @@
         // --- TEXTOS INICIO ---
         "inicio_bienvenida_tit": "¡Bienvenido a Net-U App! 🚀",
         "inicio_bienvenida_desc": "Tu ecosistema digital diseñado para potenciar tu bienestar físico, cuidar tu salud mental y organizar tu vida académica. Explora los módulos y construye hábitos saludables.",
+        "inicio_goals_title": "🎯 Tus Metas Diarias de Bienestar",
+        "inicio_goal_pomo": "Completar al menos 2 sesiones Pomodoro hoy",
+        "inicio_goal_tasks": "Organizar al menos 1 tarea en tu Planeador",
+        "inicio_goal_eye": "Realizar tu pausa visual 20-20-20 del día",
+        "inicio_btn_mark_eye": "✓ Marcar",
+        "inicio_btn_eye_done": "✅ Completada",
+        "inicio_goal_achieved": "✅ ¡Logrado!",
+        "inicio_go_m1": "Ir al Módulo 1 →",
+        "inicio_go_m3": "Ir al Módulo 3 →",
 
         "tit_header_modulos": "MÓDULOS NET-U",
         "ruta_tit": "Ruta de Aprendizaje",
@@ -52,6 +61,14 @@
         "m1_intro_desc": "Aprende a proteger tus ojos de la fatiga visual y a configurar tu entorno digital para un mejor descanso físico y mental.",
         "m1_i1_title": "1. La Regla 20-20-20",
         "m1_i1_desc": "Para prevenir la fatiga visual, cada 20 minutos frente a la pantalla, aparta la mirada hacia un objeto que esté a 20 pies (6 metros) de distancia, durante al menos 20 segundos.",
+        "m1_pill1_val": "20 min",
+        "m1_pill1_lbl": "Frente a la pantalla",
+        "m1_pill2_val": "20 pies (6m)",
+        "m1_pill2_lbl": "Mira un punto lejano",
+        "m1_pill3_val": "20 seg",
+        "m1_pill3_lbl": "Descanso con aviso sonoro",
+        "m1_sound_on": "🔔 Aviso Sonoro: ON",
+        "m1_sound_off": "🔕 Aviso Sonoro: OFF",
         "m1_btn_timer_start": "Iniciar descanso (20s)",
         "m1_btn_timer_repeat": "Repetir pausa",
         "m1_timer_msg_init": "Toca el botón para iniciar tu pausa visual.",
@@ -91,13 +108,22 @@
         "m3_i1_title": "1. Técnica Pomodoro",
         "m3_btn_focus": "Enfoque (25m)",
         "m3_btn_break": "Descanso (5m)",
+        "m3_pomo_preset_15": "15m Rápido",
+        "m3_pomo_preset_25": "25m Clásico",
+        "m3_pomo_preset_45": "45m Profundo",
+        "m3_pomo_break_5": "☕ Descanso 5m",
         "m3_btn_start": "▶ Iniciar Sesión",
         "m3_btn_pause": "⏸ Pausar",
         "m3_btn_resume": "▶ Continuar",
+        "m3_pomo_reset": "Reiniciar",
         "m3_pomo_completed": "Tus Pomodoros Completados:",
         "m3_pomo_empty": "Inicia una sesión para ganar tomates",
         "m3_alert_break": "¡Buen trabajo! Es hora de un descanso.",
         "m3_alert_focus": "Descanso terminado. ¡A enfocarse de nuevo!",
+        "m3_post_pomo_title": "🎉 ¡Ciclo completado! Elige tu pausa activa:",
+        "m3_post_pomo_desc": "Descansa tu vista 20 segundos o realiza una respiración breve antes de continuar.",
+        "m3_btn_eye_break": "👁️ Pausa Visual (20s)",
+        "m3_btn_calm_zone": "🧘 Ir a Zona de Calma",
         "m3_i2_title": "2. Clasificador Eisenhower",
         "m3_eisen_desc": "Toca a qué cuadrante pertenece la siguiente tarea:",
         "m3_btn_do": "HACER YA",
@@ -118,6 +144,15 @@
         "m3_hint_4": "Pista: Ni te urge, ni te aporta a tu vida académica.",
         "m3_task_done": "<strong>¡Felicidades! 🎉</strong><br>Has clasificado todas las tareas. Ya dominas la matriz.",
         "m3_feedback_correct": "¡Correcto! Excelente clasificación. ✅",
+        "m3_planner_title": "📝 Tu Planeador Diario (Matriz Eisenhower)",
+        "m3_planner_desc": "Organiza tus tareas reales del día. Se guardan automáticamente en tu dispositivo.",
+        "m3_planner_placeholder": "Escribe una tarea académica o personal...",
+        "m3_q1_opt": "🔥 Hacer ya (Urgente e Importante)",
+        "m3_q2_opt": "📅 Planificar (Importante, No Urgente)",
+        "m3_q3_opt": "⚡ Delegar (Urgente, No Importante)",
+        "m3_q4_opt": "🗑️ Eliminar (Ni Urgente ni Importante)",
+        "m3_btn_add_task": "+ Agregar",
+        "m3_btn_clear_tasks": "Limpiar completadas",
 
         // --- TEXTOS MÓDULO 4 (ESPAÑOL) ---
         "m4_header_title": "MÓDULO 4",
@@ -231,7 +266,7 @@
         "c_c4_images": "<strong>Diseño Gráfico e Ilustraciones:</strong><br>Los recursos visuales, logotipos, avatares y secuencias gráficas fueron diseñados, generados o adaptados específicamente para el entorno de Net-U App.",
         "c_c4_banner": "<strong>Fotografía de Banner:</strong><br>Delot, L. (s.f.). <em>[Mujer usando una tableta]</em> [Fotografía]. Pexels. https://www.pexels.com/es-es/foto/mujer-tableta-tablet-pastilla-16420193/",
 
-        //TEXTOS INTRO Y PERFIL ESPAÑOL//
+        // --- TEXTOS INTRO Y PERFIL ESPAÑOL ---
         "intro_slogan": "Tu espacio de bienestar y organización universitaria",
         "intro_entrar": "COMENZAR",
         "p_header": "MI PERFIL",
@@ -240,6 +275,18 @@
         "p_btn_save": "Guardar Cambios",
         "p_msg_save": "¡Perfil actualizado correctamente!",
         "nav_perfil": "Perfil",
+        p_achievements_title: "🏆 Tu Progreso y Logros Universitarios",
+        p_stat_pomos: "🍅 Pomodoros",
+        p_stat_tasks: "📝 Tareas Planificadas",
+        p_stat_streak: "🔥 Días de Racha",
+        p_badge1_tit: "Identidad Net-U",
+        p_badge1_desc: "Personaliza tu nombre y avatar universitario.",
+        p_badge2_tit: "Enfoque Activo",
+        p_badge2_desc: "Completa al menos 1 sesión Pomodoro.",
+        p_badge3_tit: "Mente Organizada",
+        p_badge3_desc: "Registra 1 tarea en tu planeador Eisenhower.",
+        p_badge4_tit: "Constancia Diaria",
+        p_badge4_desc: "Alcanza una racha de 2 o más días activos.",
 
         "img_banner": "assets/images/BannerInicioNetU.jpg"
     },
@@ -265,6 +312,15 @@
         // --- TEXTOS INICIO ---
         "inicio_bienvenida_tit": "Welcome to Net-U App! 🚀",
         "inicio_bienvenida_desc": "Your digital ecosystem designed to boost your physical well-being, take care of your mental health, and organize your academic life. Explore the modules and build healthy habits.",
+        "inicio_goals_title": "🎯 Your Daily Well-being Goals",
+        "inicio_goal_pomo": "Complete at least 2 Pomodoro sessions today",
+        "inicio_goal_tasks": "Organize at least 1 task in your Planner",
+        "inicio_goal_eye": "Take your daily 20-20-20 eye break",
+        "inicio_btn_mark_eye": "✓ Check",
+        "inicio_btn_eye_done": "✅ Completed",
+        "inicio_goal_achieved": "✅ Achieved!",
+        "inicio_go_m1": "Go to Module 1 →",
+        "inicio_go_m3": "Go to Module 3 →",
 
         "tit_header_modulos": "NET-U MODULES",
         "ruta_tit": "Learning Path",
@@ -296,6 +352,14 @@
         "m1_intro_desc": "Learn to protect your eyes from digital eye strain and configure your digital environment for better physical and mental rest.",
         "m1_i1_title": "1. The 20-20-20 Rule",
         "m1_i1_desc": "To prevent digital eye strain, every 20 minutes in front of the screen, look away at an object that is 20 feet (6 meters) away for at least 20 seconds.",
+        "m1_pill1_val": "20 min",
+        "m1_pill1_lbl": "In front of screen",
+        "m1_pill2_val": "20 feet (6m)",
+        "m1_pill2_lbl": "Look at a distant point",
+        "m1_pill3_val": "20 sec",
+        "m1_pill3_lbl": "Break with sound alert",
+        "m1_sound_on": "🔔 Sound Alert: ON",
+        "m1_sound_off": "🔕 Sound Alert: OFF",
         "m1_btn_timer_start": "Start break (20s)",
         "m1_btn_timer_repeat": "Repeat break",
         "m1_timer_msg_init": "Tap the button to start your visual break.",
@@ -335,13 +399,22 @@
         "m3_i1_title": "1. Pomodoro Technique",
         "m3_btn_focus": "Focus (25m)",
         "m3_btn_break": "Break (5m)",
+        "m3_pomo_preset_15": "15m Quick",
+        "m3_pomo_preset_25": "25m Classic",
+        "m3_pomo_preset_45": "45m Deep",
+        "m3_pomo_break_5": "☕ 5m Break",
         "m3_btn_start": "▶ Start Session",
         "m3_btn_pause": "⏸ Pause",
         "m3_btn_resume": "▶ Resume",
+        "m3_pomo_reset": "Reset",
         "m3_pomo_completed": "Your Completed Pomodoros:",
         "m3_pomo_empty": "Start a session to earn tomatoes",
         "m3_alert_break": "Good job! It's time for a break.",
         "m3_alert_focus": "Break is over. Back to focus!",
+        "m3_post_pomo_title": "🎉 Cycle completed! Choose your active break:",
+        "m3_post_pomo_desc": "Rest your eyes for 20 seconds or take a quick breathing pause before continuing.",
+        "m3_btn_eye_break": "👁️ Eye Break (20s)",
+        "m3_btn_calm_zone": "🧘 Go to Calm Zone",
         "m3_i2_title": "2. Eisenhower Matrix",
         "m3_eisen_desc": "Tap the quadrant where the following task belongs:",
         "m3_btn_do": "DO IT NOW",
@@ -362,6 +435,15 @@
         "m3_hint_4": "Hint: It's neither urgent nor helpful to your academic life.",
         "m3_task_done": "<strong>Congratulations! 🎉</strong><br>You classified all tasks. You've mastered the matrix.",
         "m3_feedback_correct": "Correct! Excellent classification. ✅",
+        "m3_planner_title": "📝 Your Daily Planner (Eisenhower Matrix)",
+        "m3_planner_desc": "Organize your real daily tasks. They are automatically saved on your device.",
+        "m3_planner_placeholder": "Write an academic or personal task...",
+        "m3_q1_opt": "🔥 Do Now (Urgent & Important)",
+        "m3_q2_opt": "📅 Schedule (Important, Not Urgent)",
+        "m3_q3_opt": "⚡ Delegate (Urgent, Not Important)",
+        "m3_q4_opt": "🗑️ Eliminate (Neither Urgent nor Important)",
+        "m3_btn_add_task": "+ Add",
+        "m3_btn_clear_tasks": "Clear completed",
 
         // --- TEXTOS MÓDULO 4 (INGLÉS) ---
         "m4_header_title": "MODULE 4",
@@ -475,7 +557,7 @@
         "c_c4_images": "<strong>Graphic Design & Illustrations:</strong><br>All visual resources, logos, avatars, and graphic sequences were specifically designed, generated, or adapted for the Net-U App environment.",
         "c_c4_banner": "<strong>Banner Photography:</strong><br>Delot, L. (n.d.). <em>[Woman using a tablet]</em> [Photograph]. Pexels. https://www.pexels.com/es-es/foto/mujer-tableta-tablet-pastilla-16420193/",
 
-        //TEXTOS INTRO Y PERFIL INGLES//
+        // --- TEXTOS INTRO Y PERFIL INGLÉS ---
         "intro_slogan": "Your space for university wellness and organization",
         "intro_entrar": "START",
         "p_header": "MY PROFILE",
@@ -484,6 +566,18 @@
         "p_btn_save": "Save Changes",
         "p_msg_save": "Profile successfully updated!",
         "nav_perfil": "Profile",
+        p_achievements_title: "🏆 Your University Progress & Achievements",
+        p_stat_pomos: "🍅 Pomodoros",
+        p_stat_tasks: "📝 Planned Tasks",
+        p_stat_streak: "🔥 Day Streak",
+        p_badge1_tit: "Net-U Identity",
+        p_badge1_desc: "Customize your university name and avatar.",
+        p_badge2_tit: "Active Focus",
+        p_badge2_desc: "Complete at least 1 Pomodoro session.",
+        p_badge3_tit: "Organized Mind",
+        p_badge3_desc: "Log 1 task in your Eisenhower planner.",
+        p_badge4_tit: "Daily Consistency",
+        p_badge4_desc: "Reach a streak of 2 or more active days.",
 
         "img_banner": "assets/images/BannerInicioNetU_EN.jpg"
     }
@@ -503,6 +597,19 @@ function aplicarIdioma() {
             }
         }
     });
+
+    // Traducción de placeholders (campos de entrada de texto)
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const clave = el.getAttribute('data-i18n-placeholder');
+        if (diccionario[idioma] && diccionario[idioma][clave]) {
+            el.placeholder = diccionario[idioma][clave];
+        }
+    });
+
+    // Sincroniza el tip del día aleatorio en inicio.html si está presente
+    if (typeof renderTip === 'function' && typeof currentTipIndex !== 'undefined') {
+        renderTip(currentTipIndex);
+    }
 }
 
 function alternarIdioma(e) {
@@ -516,10 +623,7 @@ function alternarIdioma(e) {
 
 // Función para cargar el avatar en cualquier página
 function cargarAvatar() {
-    // Busca la llave correcta del localStorage
     const avatarGuardado = localStorage.getItem('netu_avatar') || '👤';
-
-    // Inyecta el emoji en cualquier elemento que tenga la clase avatar-display
     const avatares = document.querySelectorAll('.avatar-display');
     avatares.forEach(avatar => {
         avatar.textContent = avatarGuardado;

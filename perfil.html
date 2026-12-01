@@ -13,6 +13,8 @@
             --text-muted: #475569;
             --rbuu-blue: #2563EB;
             --rbuu-green: #16A34A;
+            --rbuu-orange: #EA580C;
+            --rbuu-yellow: #EAB308;
             --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
         }
 
@@ -86,7 +88,7 @@
             width: 100%;
             max-width: 900px;
             min-height: 100vh;
-            padding: 80px 20px 90px 20px;
+            padding: 80px 20px 95px 20px;
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -142,7 +144,7 @@
                 box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
             }
 
-        /* === NUEVA CUADRÍCULA DE AVATARES === */
+        /* === CUADRÍCULA DE AVATARES === */
         .avatar-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -199,10 +201,99 @@
             color: #14532D;
             padding: 12px;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 700;
             margin-top: 16px;
             border-left: 4px solid var(--rbuu-green);
+        }
+
+        /* ================= PANEL DE PROGRESO Y LOGROS ================= */
+        .achievements-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 5px solid var(--rbuu-green);
+        }
+
+            .achievements-card h3 {
+                font-size: 16px;
+                color: var(--text-main);
+                margin-bottom: 14px;
+                text-align: center;
+            }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--rbuu-blue);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            background-color: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            opacity: 0.55;
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+        }
+
+            .badge-item.unlocked {
+                opacity: 1;
+                filter: grayscale(0%);
+                background-color: #FEFCE8;
+                border-color: var(--rbuu-yellow);
+                box-shadow: 0 2px 6px rgba(234, 179, 8, 0.15);
+            }
+
+        .badge-icon {
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .badge-info h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .badge-info p {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.3;
         }
 
         /* ================= NAVEGACIÓN INFERIOR ================= */
@@ -226,7 +317,7 @@
             flex-direction: column;
             align-items: center;
             width: 33%;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
         }
 
@@ -251,6 +342,7 @@
                 background-color: #F1F5F9;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563EB' stroke-opacity='0.25' d='M15 25h10v15H15zM25 25h10v15H25zM15 40c4-1 6-1 10 0 4-1 6-1 10 0'/%3E%3Cpath stroke='%23EA580C' stroke-opacity='0.25' d='M85 20l10 10-15 15-10-10zM80 35l-8 8M90 25l5 5'/%3E%3Ccircle cx='30' cy='90' r='12' stroke='%2316A34A' stroke-opacity='0.25'/%3E%3Cpath stroke='%2316A34A' stroke-opacity='0.25' d='M30 84v6l4 3M27 75h6'/%3E%3Crect x='75' y='80' width='24' height='16' rx='2' stroke='%23CA8A04' stroke-opacity='0.3'/%3E%3Cpath stroke='%23CA8A04' stroke-opacity='0.3' d='M81 96v4M93 96v4M71 100h32'/%3E%3C/svg%3E");
                 background-position: center;
+                font-size: 16.5px;
             }
 
             .app-content {
@@ -259,6 +351,44 @@
                 box-shadow: 0 0 40px rgba(0,0,0,0.06);
                 border-left: 1px solid #E2E8F0;
                 border-right: 1px solid #E2E8F0;
+            }
+
+                .app-content h2 {
+                    font-size: 22px !important;
+                }
+
+                .app-content h3,
+                .achievements-card h3 {
+                    font-size: 18px !important;
+                }
+
+                .app-content p,
+                .app-content li,
+                .app-content label {
+                    font-size: 16px !important;
+                    line-height: 1.6 !important;
+                }
+
+                .app-content button,
+                .app-content input,
+                .app-content select {
+                    font-size: 15px !important;
+                }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .stat-label {
+                font-size: 13.5px;
+            }
+
+            .badge-info h4 {
+                font-size: 15px;
+            }
+
+            .badge-info p {
+                font-size: 13px !important;
             }
 
             .bottom-nav {
@@ -283,7 +413,6 @@
         <h1 class="header-title" data-i18n="p_header">MI PERFIL</h1>
 
         <div class="header-actions">
-            <!-- Botón de perfil en el header -->
             <a href="perfil.html" style="text-decoration: none; display: flex; align-items: center; gap: 6px; background-color: #F1F5F9; padding: 4px 10px 4px 4px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s;">
                 <span class="avatar-display" style="background-color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px;">👤</span>
                 <span style="font-size: 11px; font-weight: 700; color: #2563EB;" data-i18n="nav_perfil">Perfil</span>
@@ -300,9 +429,9 @@
 
             <input type="text" id="user-name" class="input-name" placeholder="Tu nombre / Your name">
 
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; text-align: left; font-weight: 600;" data-i18n="p_avatar_lbl">Selecciona tu avatar:</p>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px; text-align: left; font-weight: 600;" data-i18n="p_avatar_lbl">Selecciona tu avatar:</p>
 
-            <!-- Nuevos 10 Avatares temáticos -->
+            <!-- 10 Avatares temáticos -->
             <div class="avatar-grid">
                 <div class="avatar-option" onclick="selectAvatar(this, '👩‍💻')">👩‍💻</div>
                 <div class="avatar-option" onclick="selectAvatar(this, '🧑‍💻')">🧑‍💻</div>
@@ -320,6 +449,60 @@
             <button class="btn-save" onclick="saveProfile()" data-i18n="p_btn_save">Guardar Cambios</button>
             <div class="save-msg" id="save-msg" data-i18n="p_msg_save">¡Perfil actualizado correctamente!</div>
         </div>
+
+        <!-- PANEL DE PROGRESO Y LOGROS DESBLOQUEABLES (MEJORA FASE 5) -->
+        <section class="achievements-card">
+            <h3 data-i18n="p_achievements_title">🏆 Tu Progreso y Logros Universitarios</h3>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-number" id="stat-pomos">0</span>
+                    <span class="stat-label" data-i18n="p_stat_pomos">🍅 Pomodoros</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="stat-tasks">0</span>
+                    <span class="stat-label" data-i18n="p_stat_tasks">📝 Tareas Planificadas</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="stat-streak">1</span>
+                    <span class="stat-label" data-i18n="p_stat_streak">🔥 Días de Racha</span>
+                </div>
+            </div>
+
+            <div class="badges-grid">
+                <div class="badge-item" id="badge-profile">
+                    <span class="badge-icon">🪪</span>
+                    <div class="badge-info">
+                        <h4 data-i18n="p_badge1_tit">Identidad Net-U</h4>
+                        <p data-i18n="p_badge1_desc">Personaliza tu nombre y avatar universitario.</p>
+                    </div>
+                </div>
+
+                <div class="badge-item" id="badge-pomo">
+                    <span class="badge-icon">🍅</span>
+                    <div class="badge-info">
+                        <h4 data-i18n="p_badge2_tit">Enfoque Activo</h4>
+                        <p data-i18n="p_badge2_desc">Completa al menos 1 sesión Pomodoro.</p>
+                    </div>
+                </div>
+
+                <div class="badge-item" id="badge-planner">
+                    <span class="badge-icon">📅</span>
+                    <div class="badge-info">
+                        <h4 data-i18n="p_badge3_tit">Mente Organizada</h4>
+                        <p data-i18n="p_badge3_desc">Registra 1 tarea en tu planeador Eisenhower.</p>
+                    </div>
+                </div>
+
+                <div class="badge-item" id="badge-streak">
+                    <span class="badge-icon">🚀</span>
+                    <div class="badge-info">
+                        <h4 data-i18n="p_badge4_tit">Constancia Diaria</h4>
+                        <p data-i18n="p_badge4_desc">Alcanza una racha de 2 o más días activos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <nav class="bottom-nav">
@@ -343,12 +526,36 @@
             element.classList.add('selected');
             selectedAvatar = emoji;
 
-            // Actualiza la previsualización central animada
             const mainAvatar = document.getElementById('current-avatar');
             mainAvatar.classList.remove('avatar-display-main');
-            void mainAvatar.offsetWidth; // Reinicia la animación
+            void mainAvatar.offsetWidth;
             mainAvatar.classList.add('avatar-display-main');
             mainAvatar.textContent = emoji;
+        }
+
+        function updateProgressAndBadges() {
+            const savedName = (localStorage.getItem('netu_nombre') || '').trim();
+            const savedAvatar = localStorage.getItem('netu_avatar') || '👤';
+            const pomosCount = parseInt(localStorage.getItem('netu_tomatoes_count') || '0', 10);
+            const tasksList = JSON.parse(localStorage.getItem('netu_custom_eisenhower_tasks') || '[]');
+            const streakData = JSON.parse(localStorage.getItem('netu_streak_data') || '{"count":1}');
+
+            document.getElementById('stat-pomos').textContent = pomosCount;
+            document.getElementById('stat-tasks').textContent = tasksList.length;
+            document.getElementById('stat-streak').textContent = streakData.count || 1;
+
+            if (savedName.length > 0 && savedAvatar !== '👤') {
+                document.getElementById('badge-profile').classList.add('unlocked');
+            }
+            if (pomosCount >= 1) {
+                document.getElementById('badge-pomo').classList.add('unlocked');
+            }
+            if (tasksList.length >= 1) {
+                document.getElementById('badge-planner').classList.add('unlocked');
+            }
+            if ((streakData.count || 1) >= 2) {
+                document.getElementById('badge-streak').classList.add('unlocked');
+            }
         }
 
         function saveProfile() {
@@ -356,15 +563,14 @@
             localStorage.setItem('netu_nombre', name);
             localStorage.setItem('netu_avatar', selectedAvatar);
 
-            // Sincroniza de inmediato los avatares en el header sin recargar
             if (typeof cargarAvatar === "function") cargarAvatar();
+            updateProgressAndBadges();
 
             const msg = document.getElementById('save-msg');
             msg.style.display = 'block';
             setTimeout(() => msg.style.display = 'none', 3000);
         }
 
-        // Cargar datos al iniciar la pantalla
         document.addEventListener('DOMContentLoaded', () => {
             const savedName = localStorage.getItem('netu_nombre');
             const savedAvatar = localStorage.getItem('netu_avatar');
@@ -374,13 +580,14 @@
                 selectedAvatar = savedAvatar;
                 document.getElementById('current-avatar').textContent = savedAvatar;
 
-                // Marca visualmente el avatar guardado en la cuadrícula
                 document.querySelectorAll('.avatar-option').forEach(el => {
                     if (el.textContent === savedAvatar) {
                         el.classList.add('selected');
                     }
                 });
             }
+
+            updateProgressAndBadges();
         });
     </script>
 </body>
